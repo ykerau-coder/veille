@@ -1,1940 +1,337 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Le Veilleur · Influence — Édition #150 · 20 novembre 2026</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Veilleur Influence #198</title>
+<meta name="claude:search" content="Veille concurrentielle mensuelle sur les plateformes de marketing d'influence, éditée pour un commercial Skeepers. Page au style du site Skeepers : fond lavande, titres serif, bleu vif, cartes arrondies. Signaux du mois avec angle de prospection, radar des 14 concurrents, frise de la course aux agents IA. Aussi appelée newsletter de veille, battlecard ou digest concurrentiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --skeepers-blue: #2563EB;
-    --skeepers-blue-bright: #1E5CF5;
-    --skeepers-blue-deep: #1E4AE9;
-    --skeepers-blue-soft: #EBF2FE;
-    --skeepers-blue-glow: rgba(37, 99, 235, 0.14);
-    --skeepers-lavender: #F1F5FF;
-    --ink: #0a0a0a;
-    --ink-soft: #424245;
-    --grey-1: #86868b;
-    --grey-2: #a1a1a6;
-    --grey-3: #d2d2d7;
-    --grey-4: #e8e8ed;
-    --grey-5: #f5f5f7;
-    --white: #ffffff;
-    --positive: #16a34a;
-    --negative: #dc2626;
-    --neutral: #ea580c;
-    --warning: #ca8a04;
-    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
-    --shadow-md: 0 4px 20px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.03);
-    --shadow-lg: 0 20px 60px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
-    --shadow-blue: 0 20px 50px rgba(37, 99, 235, 0.22);
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
-    --font-serif: 'Instrument Serif', 'Times New Roman', serif;
-    --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, monospace;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--grey-5);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    line-height: 1.5;
-    font-size: 15px;
-    font-feature-settings: 'cv11', 'ss01', 'ss03';
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    letter-spacing: -0.003em;
-  }
-
-  .nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(245, 245, 247, 0.72);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-  }
-
-  .nav-inner {
-    max-width: 1240px; margin: 0 auto; padding: 0 40px; height: 52px;
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 13px; font-weight: 500;
-  }
-
-  .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; }
-
-  .skeepers-mark {
-    width: 26px; height: 26px; background: var(--skeepers-blue); border-radius: 7px;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 8px var(--skeepers-blue-glow); flex-shrink: 0;
-  }
-  .skeepers-mark svg { width: 15px; height: 15px; display: block; }
-  .skeepers-mark-lg { width: 58px; height: 58px; border-radius: 14px; box-shadow: 0 10px 28px var(--skeepers-blue-glow); }
-  .skeepers-mark-lg svg { width: 34px; height: 34px; }
-
-  .nav-links { display: flex; gap: 24px; color: var(--ink-soft); }
-  .nav-links a { color: inherit; text-decoration: none; transition: color 0.2s; font-size: 12.5px; }
-  .nav-links a:hover { color: var(--skeepers-blue); }
-
-  .live-indicator {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-    background: rgba(22, 163, 74, 0.1); border-radius: 12px; color: var(--positive);
-    font-size: 10.5px; font-weight: 500;
-  }
-  .live-indicator::before {
-    content: ''; width: 6px; height: 6px; background: var(--positive);
-    border-radius: 50%; animation: livePulse 2s infinite;
-  }
-  @keyframes livePulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(22,163,74,0.5); }
-    50% { opacity: 0.7; box-shadow: 0 0 0 5px rgba(22,163,74,0); }
-  }
-
-  .container { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
-
-  .hero { padding: 90px 0 60px; text-align: center; position: relative; }
-  .hero::before {
-    content: ''; position: absolute; top: 40px; left: 50%; transform: translateX(-50%);
-    width: 700px; height: 700px;
-    background: radial-gradient(circle, var(--skeepers-blue-glow) 0%, transparent 60%);
-    z-index: -1; pointer-events: none;
-  }
-  .hero-eyebrow {
-    font-family: var(--font-mono); font-size: 11.5px; color: var(--skeepers-blue);
-    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 22px; font-weight: 500;
-  }
-  .hero h1 {
-    font-family: var(--font-serif); font-size: 88px; line-height: 0.95;
-    font-weight: 400; letter-spacing: -0.035em; margin-bottom: 22px;
-  }
-  .hero h1 em { font-style: italic; color: var(--skeepers-blue); }
-  .hero-subtitle {
-    font-size: 20px; line-height: 1.4; color: var(--ink-soft);
-    max-width: 640px; margin: 0 auto 36px; letter-spacing: -0.01em;
-  }
-  .hero-meta {
-    display: inline-flex; align-items: center; gap: 22px; padding: 10px 20px;
-    background: var(--white); border-radius: 100px; box-shadow: var(--shadow-sm);
-    font-size: 12.5px; color: var(--ink-soft); font-weight: 500;
-  }
-  .hero-meta-item { display: flex; align-items: center; gap: 6px; }
-  .hero-meta-item strong { color: var(--ink); font-weight: 600; }
-  .hero-meta-divider { width: 1px; height: 14px; background: var(--grey-3); }
-
-  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 50px 0 70px; }
-  .summary-card {
-    background: var(--white); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;
-  }
-  .summary-card::after {
-    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
-    background: var(--skeepers-blue); transform: scaleX(0); transform-origin: left;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .summary-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-  .summary-card:hover::after { transform: scaleX(1); }
-  .summary-label { font-size: 12px; color: var(--grey-1); font-weight: 500; margin-bottom: 12px; }
-  .summary-value {
-    font-family: var(--font-serif); font-size: 44px; line-height: 1;
-    font-weight: 400; letter-spacing: -0.02em; margin-bottom: 8px;
-  }
-  .summary-value em { font-style: italic; color: var(--skeepers-blue); }
-  .summary-delta { font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
-  .summary-delta.positive { color: var(--positive); }
-  .summary-delta.negative { color: var(--negative); }
-  .summary-delta.blue { color: var(--skeepers-blue); }
-
-  section { margin-bottom: 90px; }
-  .section-header { margin-bottom: 36px; max-width: 780px; }
-  .section-eyebrow {
-    font-family: var(--font-mono); font-size: 11px; color: var(--skeepers-blue);
-    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; font-weight: 500;
-  }
-  .section-title {
-    font-family: var(--font-serif); font-size: 50px; line-height: 1.05;
-    font-weight: 400; letter-spacing: -0.025em; margin-bottom: 14px;
-  }
-  .section-title em { font-style: italic; color: var(--skeepers-blue); }
-  .section-description { font-size: 17px; color: var(--ink-soft); line-height: 1.5; max-width: 620px; }
-
-  .edito-card {
-    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a20 100%);
-    color: var(--white); border-radius: 28px; padding: 56px;
-    position: relative; overflow: hidden; box-shadow: var(--shadow-lg);
-  }
-  .edito-card::before {
-    content: ''; position: absolute; top: -200px; right: -200px; width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(37,99,235,0.22) 0%, transparent 70%); pointer-events: none;
-  }
-  .edito-card::after {
-    content: ''; position: absolute; bottom: -150px; left: -100px; width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%); pointer-events: none;
-  }
-  .edito-card > * { position: relative; z-index: 1; }
-  .edito-tag {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
-    background: rgba(37,99,235,0.18); color: #93b4fc; border-radius: 100px;
-    font-size: 11.5px; font-weight: 500; margin-bottom: 26px;
-    font-family: var(--font-mono); letter-spacing: 0.02em; border: 1px solid rgba(37,99,235,0.3);
-  }
-  .edito-tag::before { content: '✦'; font-size: 10px; }
-  .edito-card h2 {
-    font-family: var(--font-serif); font-size: 44px; line-height: 1.1;
-    font-weight: 400; letter-spacing: -0.02em; margin-bottom: 22px; max-width: 860px;
-  }
-  .edito-card h2 em { font-style: italic; color: #7ca6fb; }
-  .edito-card p { font-size: 17px; line-height: 1.55; color: rgba(255,255,255,0.72); max-width: 780px; }
-  .edito-sig {
-    margin-top: 26px; font-family: var(--font-mono); font-size: 11.5px;
-    color: rgba(255,255,255,0.45); letter-spacing: 0.02em;
-  }
-
-  .benchmark-card {
-    background: linear-gradient(135deg, var(--skeepers-blue-soft) 0%, var(--white) 60%);
-    border: 1px solid rgba(37, 99, 235, 0.15); border-radius: 28px; padding: 48px;
-    position: relative; overflow: hidden;
-  }
-  .benchmark-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 36px; padding-bottom: 28px;
-    border-bottom: 1px solid rgba(37, 99, 235, 0.15); flex-wrap: wrap; gap: 20px;
-  }
-  .benchmark-brand-wrap { display: flex; align-items: center; gap: 16px; }
-  .benchmark-title {
-    font-family: var(--font-serif); font-size: 32px; font-weight: 400;
-    letter-spacing: -0.02em; line-height: 1.1;
-  }
-  .benchmark-title em { font-style: italic; color: var(--skeepers-blue); }
-  .benchmark-subtitle { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; }
-  .benchmark-score { text-align: right; }
-  .benchmark-score-value {
-    font-family: var(--font-serif); font-size: 56px; line-height: 1;
-    font-weight: 400; color: var(--skeepers-blue); letter-spacing: -0.02em;
-  }
-  .benchmark-score-label {
-    font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
-    letter-spacing: 0.08em; color: var(--grey-1); margin-top: 4px;
-  }
-  .benchmark-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 32px; }
-  .benchmark-stat { background: var(--white); padding: 20px; border-radius: 16px; box-shadow: var(--shadow-sm); }
-  .benchmark-stat-label {
-    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--grey-1); margin-bottom: 10px; font-weight: 500;
-  }
-  .benchmark-stat-value {
-    font-family: var(--font-serif); font-size: 32px; line-height: 1;
-    font-weight: 400; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 6px;
-  }
-  .benchmark-stat-delta {
-    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
-    display: inline-flex; align-items: center; gap: 4px;
-  }
-  .benchmark-stat-delta.positive { color: var(--positive); }
-  .benchmark-stat-delta.negative { color: var(--negative); }
-  .benchmark-stat-delta.neutral { color: var(--grey-1); }
-  .benchmark-verdict {
-    padding: 20px 24px; background: var(--white); border-radius: 14px;
-    border-left: 3px solid var(--skeepers-blue); font-size: 15.5px;
-    line-height: 1.55; color: var(--ink-soft);
-  }
-  .benchmark-verdict strong { color: var(--ink); font-weight: 600; }
-  .benchmark-verdict-label {
-    font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
-    letter-spacing: 0.08em; color: var(--skeepers-blue); font-weight: 600;
-    display: block; margin-bottom: 6px;
-  }
-
-  .segment-label {
-    display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
-    padding-bottom: 16px; border-bottom: 1px solid var(--grey-4);
-  }
-  .segment-badge {
-    padding: 5px 12px; background: var(--ink); color: var(--white); border-radius: 100px;
-    font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
-    letter-spacing: 0.04em; text-transform: uppercase;
-  }
-  .segment-badge.local { background: var(--skeepers-blue); }
-  .segment-description { font-size: 13.5px; color: var(--grey-1); }
-
-  .competitor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 60px; }
-  .competitor-card {
-    background: var(--white); border-radius: 24px; padding: 30px;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: var(--shadow-sm);
-  }
-  .competitor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-  .competitor-card.focus-card {
-    background: linear-gradient(135deg, var(--skeepers-blue-soft) 0%, var(--white) 80%);
-    border: 1px solid rgba(37, 99, 235, 0.2); grid-column: span 3; padding: 40px;
-  }
-  .competitor-head {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--grey-4);
-  }
-  .competitor-name {
-    font-family: var(--font-serif); font-size: 28px; font-weight: 400;
-    letter-spacing: -0.02em; line-height: 1;
-  }
-  .competitor-sub { font-size: 12px; color: var(--grey-1); margin-top: 6px; }
-  .momentum-pill {
-    display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
-    border-radius: 100px; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-  }
-  .momentum-pill.up { background: rgba(220, 38, 38, 0.1); color: var(--negative); }
-  .momentum-pill.down { background: rgba(22, 163, 74, 0.1); color: var(--positive); }
-  .momentum-pill.flat { background: var(--grey-4); color: var(--grey-1); }
-
-  .focus-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 36px; align-items: start; }
-  .focus-news-list .news-item:last-child { border-bottom: none; }
-  .focus-aside {
-    padding: 24px; background: var(--white); border-radius: 16px; box-shadow: var(--shadow-sm);
-  }
-  .focus-aside h5 {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--skeepers-blue); margin-bottom: 14px; font-weight: 600;
-  }
-  .focus-aside ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .focus-aside li {
-    font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); padding-left: 22px; position: relative;
-  }
-  .focus-aside li::before {
-    content: ''; position: absolute; left: 0; top: 8px; width: 10px; height: 2px;
-    background: var(--skeepers-blue); border-radius: 1px;
-  }
-  .focus-aside li strong { color: var(--ink); font-weight: 600; }
-
-  .news-item { padding: 14px 0; border-bottom: 1px solid var(--grey-4); }
-  .news-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .news-tag {
-    display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
-    text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px;
-  }
-  .tag-pricing { background: var(--skeepers-blue-soft); color: var(--skeepers-blue); }
-  .tag-product { background: rgba(234, 88, 12, 0.1); color: var(--neutral); }
-  .tag-news { background: var(--grey-4); color: var(--ink-soft); }
-  .tag-hiring { background: rgba(147, 51, 234, 0.1); color: #9333ea; }
-  .tag-review { background: rgba(220, 38, 38, 0.1); color: var(--negative); }
-  .tag-partnership { background: rgba(22, 163, 74, 0.1); color: var(--positive); }
-  .news-title { font-size: 15px; line-height: 1.35; font-weight: 600; margin-bottom: 5px; letter-spacing: -0.008em; }
-  .news-summary { font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); margin-bottom: 8px; }
-  .news-meta {
-    font-family: var(--font-mono); font-size: 10.5px; color: var(--grey-1);
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .news-meta a {
-    color: var(--grey-1); text-decoration: none; transition: color 0.2s;
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .news-meta a:hover { color: var(--skeepers-blue); }
-  .news-meta a::after {
-    content: '↗'; font-size: 11px; opacity: 0; transition: opacity 0.2s, transform 0.2s; display: inline-block;
-  }
-  .news-meta a:hover::after { opacity: 1; transform: translate(1px, -1px); }
-  .impact-bar { display: inline-flex; gap: 2px; }
-  .impact-segment { width: 14px; height: 3px; background: var(--grey-3); border-radius: 2px; }
-  .impact-segment.active { background: var(--skeepers-blue); }
-
-  .battlecards-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .battlecard {
-    background: var(--white); border-radius: 24px; padding: 36px;
-    box-shadow: var(--shadow-md); position: relative; overflow: hidden;
-  }
-  .battlecard::before {
-    content: ''; position: absolute; top: 0; right: 0; width: 250px; height: 100%;
-    background: linear-gradient(135deg, transparent 0%, var(--skeepers-blue-soft) 100%);
-    opacity: 0.5; pointer-events: none;
-  }
-  .battlecard > * { position: relative; z-index: 1; }
-  .battle-header {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--grey-4); gap: 12px;
-  }
-  .battle-title {
-    font-family: var(--font-serif); font-size: 28px; font-weight: 400;
-    letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 6px;
-  }
-  .battle-title em { font-style: italic; color: var(--skeepers-blue); }
-  .battle-subtitle { font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
-  .battle-badge {
-    padding: 5px 12px; background: var(--skeepers-blue); color: var(--white);
-    border-radius: 100px; font-size: 10.5px; font-weight: 600;
-    font-family: var(--font-mono); letter-spacing: 0.02em; white-space: nowrap;
-    box-shadow: 0 4px 12px var(--skeepers-blue-glow);
-  }
-  .battle-col { margin-bottom: 18px; }
-  .battle-col:last-child { margin-bottom: 0; }
-  .battle-col h4 {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--grey-1); margin-bottom: 12px; font-weight: 500;
-  }
-  .battle-col.objection h4 { color: var(--negative); }
-  .battle-col.response h4 { color: var(--positive); }
-  .battle-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .battle-col li {
-    font-size: 13.5px; line-height: 1.45; padding: 12px 14px; background: var(--grey-5);
-    border-radius: 10px; color: var(--ink-soft); position: relative; padding-left: 34px;
-  }
-  .battle-col.objection li::before {
-    content: ''; position: absolute; left: 14px; top: 17px; width: 6px; height: 6px;
-    background: var(--negative); border-radius: 50%; box-shadow: 0 0 0 3px rgba(220,38,38,0.15);
-  }
-  .battle-col.response li::before {
-    content: ''; position: absolute; left: 14px; top: 17px; width: 6px; height: 6px;
-    background: var(--positive); border-radius: 50%; box-shadow: 0 0 0 3px rgba(22,163,74,0.15);
-  }
-
-  .signals-intro { margin-bottom: 40px; }
-  .signal-type-row {
-    display: grid; grid-template-columns: 220px 1fr; gap: 32px;
-    padding: 32px 0; border-bottom: 1px solid var(--grey-4);
-  }
-  .signal-type-row:last-child { border-bottom: none; }
-  .signal-type-label { position: sticky; top: 80px; }
-  .signal-type-title {
-    font-family: var(--font-serif); font-size: 26px; line-height: 1.1;
-    font-weight: 400; letter-spacing: -0.02em; margin-bottom: 8px;
-  }
-  .signal-type-title em { font-style: italic; color: var(--skeepers-blue); }
-  .signal-type-desc { font-size: 12.5px; color: var(--grey-1); line-height: 1.5; }
-  .signal-type-items { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .signal-item {
-    background: var(--white); border-radius: 16px; padding: 20px; box-shadow: var(--shadow-sm);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .signal-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-  .signal-source {
-    font-family: var(--font-mono); font-size: 10.5px; color: var(--skeepers-blue);
-    letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px; font-weight: 500;
-  }
-  .signal-source a {
-    color: inherit; text-decoration: none; display: inline-flex; align-items: center;
-    gap: 5px; transition: opacity 0.2s;
-  }
-  .signal-source a:hover { opacity: 0.7; }
-  .signal-source a::after {
-    content: '↗'; font-size: 11px; opacity: 0; transition: opacity 0.2s, transform 0.2s;
-  }
-  .signal-source a:hover::after { opacity: 1; transform: translate(1px, -1px); }
-  .sources-col li a {
-    color: inherit; text-decoration: none; transition: color 0.2s;
-    display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  }
-  .sources-col li a:hover { color: var(--skeepers-blue); }
-  .sources-col li a strong { transition: color 0.2s; }
-  .sources-col li a:hover strong { color: var(--skeepers-blue); }
-  .signal-content { font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
-  .signal-content strong { font-weight: 600; color: var(--ink); }
-  .signal-action {
-    font-size: 12.5px; line-height: 1.5; padding: 10px 12px; background: var(--skeepers-blue-soft);
-    border-radius: 8px; border-left: 2px solid var(--skeepers-blue); color: var(--ink-soft);
-  }
-  .signal-action-label {
-    font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase;
-    letter-spacing: 0.08em; color: var(--skeepers-blue); font-weight: 600;
-    display: block; margin-bottom: 3px;
-  }
-
-  .pricing-card { background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-sm); }
-  .pricing-table { width: 100%; border-collapse: collapse; }
-  .pricing-table th {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
-    text-transform: uppercase; text-align: left; padding: 18px 22px; color: var(--grey-1);
-    font-weight: 500; border-bottom: 1px solid var(--grey-4); background: var(--grey-5);
-  }
-  .pricing-table td {
-    padding: 18px 22px; border-bottom: 1px solid var(--grey-4); font-size: 14px;
-    color: var(--ink-soft); vertical-align: middle;
-  }
-  .pricing-table tbody tr:last-child td { border-bottom: none; }
-  .pricing-table tbody tr { transition: background 0.2s; }
-  .pricing-table tbody tr:hover { background: var(--skeepers-blue-soft); }
-  .pricing-table tbody tr:hover td { color: var(--ink); }
-  .pricing-table td strong { font-weight: 600; color: var(--ink); }
-  .price-value { font-family: var(--font-serif); font-size: 19px; color: var(--ink); }
-  .delta {
-    display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
-    border-radius: 100px; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-  }
-  .delta.up { background: rgba(220, 38, 38, 0.1); color: var(--negative); }
-  .delta.down { background: rgba(22, 163, 74, 0.1); color: var(--positive); }
-  .delta.new { background: var(--skeepers-blue); color: var(--white); }
-  .delta.neutral { background: var(--grey-4); color: var(--grey-1); }
-
-  .sources-wrap { background: var(--white); border-radius: 24px; padding: 40px; box-shadow: var(--shadow-sm); }
-  .sources-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--grey-4);
-    flex-wrap: wrap; gap: 12px;
-  }
-  .sources-head h3 { font-family: var(--font-serif); font-size: 26px; font-weight: 400; letter-spacing: -0.02em; }
-  .sources-count { font-family: var(--font-mono); font-size: 11px; color: var(--grey-1); letter-spacing: 0.04em; }
-  .sources-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .sources-col h6 {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--skeepers-blue); margin-bottom: 14px; font-weight: 600;
-  }
-  .sources-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .sources-col li {
-    font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 8px;
-  }
-  .sources-col li::before {
-    content: ''; width: 4px; height: 4px; background: var(--skeepers-blue);
-    border-radius: 50%; flex-shrink: 0;
-  }
-  .sources-col li strong { color: var(--ink); font-weight: 500; }
-  .sources-col li .source-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--grey-1); margin-left: 4px; }
-
-  .cta-banner {
-    background: linear-gradient(135deg, var(--skeepers-blue) 0%, var(--skeepers-blue-deep) 100%);
-    color: var(--white); border-radius: 32px; padding: 68px 48px; text-align: center;
-    position: relative; overflow: hidden; box-shadow: var(--shadow-blue);
-  }
-  .cta-banner::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.12) 0%, transparent 50%);
-    pointer-events: none;
-  }
-  .cta-banner > * { position: relative; z-index: 1; }
-  .cta-banner h3 {
-    font-family: var(--font-serif); font-size: 44px; line-height: 1.1; font-weight: 400;
-    letter-spacing: -0.02em; margin-bottom: 14px; max-width: 720px; margin-left: auto; margin-right: auto;
-  }
-  .cta-banner h3 em { font-style: italic; }
-  .cta-banner p {
-    font-size: 16.5px; opacity: 0.9; margin-bottom: 30px; max-width: 540px;
-    margin-left: auto; margin-right: auto;
-  }
-  .cta-button {
-    display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
-    background: var(--white); color: var(--skeepers-blue); border: none; border-radius: 100px;
-    font-family: var(--font-sans); font-size: 15px; font-weight: 600; cursor: pointer;
-    transition: transform 0.2s; letter-spacing: -0.01em;
-  }
-  .cta-button:hover { transform: scale(1.03); }
-
-  footer {
-    padding: 56px 0 72px; border-top: 1px solid var(--grey-4); background: var(--white);
-  }
-  .footer-grid {
-    max-width: 1240px; margin: 0 auto; padding: 0 40px;
-    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px;
-  }
-  footer h5 { font-size: 13px; color: var(--ink); font-weight: 600; margin-bottom: 14px; }
-  footer p { font-size: 12.5px; color: var(--grey-1); line-height: 1.6; margin-bottom: 4px; }
-  footer p strong { color: var(--ink-soft); font-weight: 500; }
-  .footer-brand {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
-    color: var(--ink); font-weight: 600; font-size: 13px;
-  }
-
-  @media (max-width: 960px) {
-    .nav-inner { padding: 0 20px; }
-    .container { padding: 0 20px; }
-    .hero { padding: 56px 0 40px; }
-    .hero h1 { font-size: 46px; }
-    .hero-subtitle { font-size: 16px; }
-    .hero-meta { flex-wrap: wrap; padding: 10px 16px; gap: 12px; }
-    .hero-meta-divider { display: none; }
-    .summary-grid { grid-template-columns: repeat(2, 1fr); margin: 36px 0 56px; }
-    .section-title { font-size: 32px; }
-    .edito-card { padding: 28px 22px; border-radius: 18px; }
-    .edito-card h2 { font-size: 26px; }
-    .edito-card p { font-size: 14.5px; }
-    .benchmark-card { padding: 28px 22px; border-radius: 18px; }
-    .benchmark-header { flex-direction: column; align-items: flex-start; }
-    .benchmark-title { font-size: 24px; }
-    .benchmark-score-value { font-size: 40px; }
-    .benchmark-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .benchmark-stat { padding: 16px; }
-    .benchmark-stat-value { font-size: 24px; }
-    .competitor-grid { grid-template-columns: 1fr; }
-    .competitor-card { padding: 24px; }
-    .competitor-card.focus-card { grid-column: span 1; padding: 26px 22px; }
-    .focus-grid { grid-template-columns: 1fr; gap: 24px; }
-    .battlecards-wrap { grid-template-columns: 1fr; }
-    .battlecard { padding: 24px 20px; border-radius: 18px; }
-    .battle-header { flex-direction: column; gap: 10px; }
-    .battle-title { font-size: 22px; }
-    .signal-type-row { grid-template-columns: 1fr; gap: 16px; padding: 22px 0; }
-    .signal-type-label { position: static; }
-    .signal-type-title { font-size: 22px; }
-    .signal-type-items { grid-template-columns: 1fr; }
-    .pricing-card { overflow-x: auto; }
-    .pricing-table th, .pricing-table td { padding: 12px 10px; font-size: 12px; }
-    .price-value { font-size: 15px; }
-    .sources-wrap { padding: 24px 20px; }
-    .sources-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
-    .cta-banner { padding: 44px 22px; border-radius: 18px; }
-    .cta-banner h3 { font-size: 26px; }
-    .footer-grid { grid-template-columns: 1fr; padding: 0 20px; gap: 28px; }
-    .nav-links { display: none; }
-    section { margin-bottom: 56px; }
-  }
-
-  /* Skeepers vu de l'extérieur */
-  .outside-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
-  .outside-card {
-    background: var(--white); border-radius: 24px; padding: 32px;
-    box-shadow: var(--shadow-md); position: relative; overflow: hidden;
-  }
-  .outside-card.strengths { border-top: 4px solid var(--positive); }
-  .outside-card.weaknesses { border-top: 4px solid var(--negative); }
-  .outside-card h3 {
-    font-family: var(--font-serif); font-size: 26px; font-weight: 400;
-    letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 8px;
-  }
-  .outside-card .outside-sub {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em;
-    text-transform: uppercase; color: var(--grey-1); margin-bottom: 22px; font-weight: 500;
-  }
-  .outside-card.strengths h3 em { color: var(--positive); font-style: italic; }
-  .outside-card.weaknesses h3 em { color: var(--negative); font-style: italic; }
-  .outside-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-  .outside-list li {
-    font-size: 14px; line-height: 1.5; padding: 14px 16px; background: var(--grey-5);
-    border-radius: 12px; color: var(--ink-soft); position: relative; padding-left: 38px;
-  }
-  .outside-list li strong { color: var(--ink); font-weight: 600; }
-  .outside-list.strengths li::before {
-    content: '✓'; position: absolute; left: 14px; top: 14px;
-    color: var(--positive); font-weight: 700; font-size: 14px;
-  }
-  .outside-list.weaknesses li::before {
-    content: '✗'; position: absolute; left: 14px; top: 14px;
-    color: var(--negative); font-weight: 700; font-size: 14px;
-  }
-  .outside-list .quote {
-    display: block; margin-top: 6px; font-style: italic; font-size: 12.5px;
-    color: var(--grey-1); padding-left: 8px; border-left: 2px solid var(--grey-3);
-  }
-
-  .source-table-wrap {
-    background: var(--white); border-radius: 24px; overflow: hidden;
-    box-shadow: var(--shadow-sm); margin-top: 24px;
-  }
-  .source-table { width: 100%; border-collapse: collapse; }
-  .source-table th {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
-    text-transform: uppercase; text-align: left; padding: 16px 22px; color: var(--grey-1);
-    font-weight: 500; border-bottom: 1px solid var(--grey-4); background: var(--grey-5);
-  }
-  .source-table td {
-    padding: 16px 22px; border-bottom: 1px solid var(--grey-4); font-size: 13.5px;
-    color: var(--ink-soft); vertical-align: top; line-height: 1.5;
-  }
-  .source-table tbody tr:last-child td { border-bottom: none; }
-  .source-table td a { color: var(--ink); text-decoration: none; font-weight: 500; }
-  .source-table td a:hover { color: var(--skeepers-blue); }
-  .ctrl-pill {
-    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
-    border-radius: 100px; font-family: var(--font-mono); font-size: 10.5px;
-    font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
-  }
-  .ctrl-pill.controlled { background: rgba(22,163,74,0.12); color: var(--positive); }
-  .ctrl-pill.influenced { background: var(--skeepers-blue-soft); color: var(--skeepers-blue); }
-  .ctrl-pill.external { background: rgba(220,38,38,0.1); color: var(--negative); }
-  .source-action {
-    display: block; margin-top: 6px; padding: 8px 10px; background: var(--skeepers-blue-soft);
-    border-radius: 6px; font-size: 12px; color: var(--ink-soft); border-left: 2px solid var(--skeepers-blue);
-  }
-  .source-action strong { color: var(--skeepers-blue); }
-
+:root{color-scheme:light dark;--p:#006FF5;--ph:#0058C4;--vio:#794EF5;--lav:light-dark(#ECE6FE,#1a1640);--ps:light-dark(#EEF4FF,#122446);--pd:light-dark(#0058C4,#8fbcff);--bg:light-dark(#FFFFFF,#0c0b1d);--soft:light-dark(#F7F5FF,#121029);--card:light-dark(#FFFFFF,#18163a);--line:light-dark(#E7E4F2,#2a2752);--ink:light-dark(#000000,#F2F0FA);--mut:light-dark(#55526a,#aaa6c4);--red:#E5484D;--acc:#FFB400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,"Tiempos Fine",Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--p)}
+h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:8px}
+.eb{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--p);margin-bottom:12px}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.lede{color:var(--mut);margin:0 0 26px;max-width:68ch}
+a{color:var(--pd)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <div class="nav-logo">
-      <span class="skeepers-mark"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="8" cy="12" r="4.5" fill="white"/><circle cx="16" cy="12" r="4.5" fill="white" fill-opacity="0.55"/><circle cx="8" cy="12" r="1.6" fill="var(--skeepers-blue)"/><circle cx="16" cy="12" r="1.6" fill="var(--skeepers-blue)"/></svg></span>
-      Le Veilleur
-    </div>
-    <div class="nav-links">
-      <a href="#edito">Édito</a>
-      <a href="#benchmark">Benchmark</a>
-      <a href="#concurrents">Concurrents</a>
-      <a href="#brand-communities">Brand Comm.</a>
-      <a href="#battlecards">Battlecards</a>
-      <a href="#signaux">Signaux</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#outside-in">Skeepers vu</a>
-      <a href="#sources">Sources</a>
-    </div>
-    <span class="live-indicator">En direct</span>
+<style>
+.hero{background:linear-gradient(180deg,var(--lav) 0%,var(--soft) 70%,var(--bg) 100%);padding:16px 0 56px;text-align:center}
+.nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:light-dark(rgba(255,255,255,.75),rgba(24,22,58,.8));border-radius:24px;padding:12px 20px;margin-bottom:44px;text-align:left}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.logo svg{flex:none}
+.pill{display:inline-block;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;border:1.5px solid var(--p);color:var(--p);text-decoration:none}
+.pill.f{background:var(--p);color:#fff;box-shadow:0 6px 18px rgba(0,111,245,.28)}
+.hero h1{font-size:clamp(34px,6vw,58px);max-width:18ch;margin:0 auto}
+.hero p{color:var(--mut);max-width:60ch;margin:18px auto 0}
+.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:24px 0 40px;font-size:14.5px;color:var(--mut)}
+.proof b{color:var(--ink)}
+.win{max-width:980px;margin:0 auto;background:var(--card);border-radius:24px;box-shadow:0 20px 60px rgba(83,60,170,.16);padding:10px 22px 22px;text-align:left}
+.dots{display:flex;gap:6px;padding:6px 0 12px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.win h3{font:600 15px Inter,sans-serif}
+.win small{color:var(--mut);font-size:13px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);font-size:12px;color:var(--mut);margin:14px 0 4px;padding-left:118px}
+.rr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;margin:9px 0}
+.rr span{font-size:13.5px;font-weight:600}
+.tr{position:relative;height:32px;border-top:1.5px solid var(--line)}
+.dot{position:absolute;top:-8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.dot i{width:14px;height:14px;border-radius:50%;background:var(--p);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--p)}
+.dot.hot i{background:var(--vio);box-shadow:0 0 0 1.5px var(--vio)}
+.dot em{font-style:normal;font-size:11.5px;color:var(--mut);margin-top:2px}
+.dot.r em{transform:translateX(-35%)}
+@media(max-width:480px){.months{padding-left:96px}.rr{grid-template-columns:88px minmax(0,1fr)}.nav .pill:not(.f){display:none}}
+</style>
+<header class="hero">
+ <div class="w">
+  <nav class="nav"><span class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#006FF5"/><path d="M8 9.5c0-1.4 1.1-2.5 2.5-2.5H18v4h-6.5v0H8zM8 14.5h6.5v0H18v2c0 1.4-1.1 2.5-2.5 2.5H8z" fill="#fff"/></svg>Le Veilleur Influence</span><span style="font-size:14px;color:var(--mut)">Édition #198 · 16 déc. 2026</span><a class="pill f" href="#signaux">Voir les signaux</a></nav>
+  <div class="eb">Veille concurrentielle · 16 nov → 16 déc</div>
+  <h1>Les agents IA deviennent <em>la norme du marché</em></h1>
+  <p>Awin prend la majorité d'Upfluence, Kolsquare met son assistant KAI entre les mains de ses clients. Sur 14 concurrents suivis, 6 ont fait parler d'eux ce mois-ci.</p>
+  <div class="proof"><span><b>2</b> signaux rouges</span><span><b>4</b> à surveiller</span><span><b>2</b> opportunités</span><span><b>4 min</b> de lecture</span></div>
+  <div class="win">
+   <div class="dots"><i></i><i></i><i></i></div>
+   <h3>La course aux assistants IA en 2026</h3>
+   <small>Lancements IA des concurrents, juillet → décembre</small>
+   <div class="months"><span>juil</span><span>août</span><span>sept</span><span>oct</span><span>nov</span><span>déc</span></div>
+   <div id="race"></div>
   </div>
-</nav>
+ </div>
+</header>
 
-<div class="container">
+<style>
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.td{background:var(--ps);border-radius:24px;padding:24px}
+.td b{display:block;font:600 20px/1.2 Fraunces,Georgia,serif;margin-bottom:8px}
+.td p{margin:0;color:var(--mut);font-size:15px}
+.td span{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:10px}
+@media(max-width:800px){.tg{grid-template-columns:1fr}}
+</style>
+<section>
+ <div class="w">
+  <div class="eb">Cette semaine</div>
+  <h2>Trois actions <em>avant vendredi</em></h2>
+  <p class="lede">Tirées des signaux du mois.</p>
+  <div class="tg" id="todo"></div>
+ </div>
+</section>
 
-  <!-- ============ HERO ============ -->
-  <header class="hero">
-    <div class="hero-eyebrow">Édition #150 · Vendredi 20 novembre 2026 · Spéciale Influence</div>
-    <h1>La veille Influence,<br><em>automatisée.</em></h1>
-    <p class="hero-subtitle">
-      Une synthèse claire de ce qui bouge sur le marché de l'Influence Marketing et des communautés de marque. Pensée pour les équipes Skeepers Influence.
-    </p>
-    <div class="hero-meta">
-      <div class="hero-meta-item"><strong>11</strong> concurrents Influence</div>
-      <span class="hero-meta-divider"></span>
-      <div class="hero-meta-item"><strong>4</strong> Brand Comm.</div>
-      <span class="hero-meta-divider"></span>
-      <div class="hero-meta-item"><strong>9:00</strong> CET</div>
-      <span class="hero-meta-divider"></span>
-      <div class="hero-meta-item"><strong>5 min</strong> de lecture</div>
-    </div>
-  </header>
+<style>
+.sigs{background:var(--soft)}
+.sg{display:grid;gap:20px}
+.sc{background:var(--card);border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 32px;box-shadow:0 8px 30px rgba(83,60,170,.07)}
+.sh{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.sh h3{font-size:clamp(22px,3vw,27px);flex:1 1 100%;order:3;margin-top:4px}
+.tag{font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:30px;color:#fff}
+.t-r{background:var(--red)}.t-o{background:#C77700}.t-b{background:var(--p)}
+.date{font-size:13px;color:var(--mut)}
+.sc h4{font:600 13px Inter,sans-serif;color:var(--mut);margin:0 0 4px}
+.sc p{margin:0 0 14px}
+.ang{background:var(--ps);border-radius:18px;padding:18px 20px}
+.ang h4{color:var(--p)}
+.pitch{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:17px;line-height:1.4;color:var(--pd);margin-top:10px}
+.src{grid-column:1/-1;font-size:13px;color:var(--mut)}
+@media(max-width:760px){.sc{grid-template-columns:1fr;padding:22px}}
+</style>
+<section class="sigs" id="signaux">
+ <div class="w">
+  <div class="eb">Signaux du mois</div>
+  <h2>Ce qui a bougé, <em>et comment l'utiliser</em></h2>
+  <p class="lede">Classés par impact sur tes deals : ce qui s'est passé, ce que ça change, l'angle de prospection.</p>
+  <div class="sg" id="sig"></div>
+ </div>
+</section>
 
-  <!-- ============ SUMMARY CARDS ============ -->
-  <div class="summary-grid">
-    <div class="summary-card">
-      <div class="summary-label">Agents IA livrés ou annoncés</div>
-      <div class="summary-value">4 / 7</div>
-      <div class="summary-delta negative">▼ Upfluence, Traackr, CreatorIQ, Kolsquare · sept.-oct.</div>
-    </div>
-    <div class="summary-card">
-      <div class="summary-label">Budgets influence 2027</div>
-      <div class="summary-value">89%</div>
-      <div class="summary-delta blue">des marques EU prévoient une hausse (Kolsquare)</div>
-    </div>
-    <div class="summary-card">
-      <div class="summary-label">J-7</div>
-      <div class="summary-value"><em>27 nov.</em></div>
-      <div class="summary-delta blue">Black Friday · fenêtre de mise en ligne</div>
-    </div>
-    <div class="summary-card">
-      <div class="summary-label">Économie créateurs FR</div>
-      <div class="summary-value">10,1 Md$</div>
-      <div class="summary-delta blue">▲ +23,7% vs 2025 (Paris Creator Week)</div>
-    </div>
+<style>
+.tw{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--mut);font-weight:600;background:var(--soft)}
+td b{font-weight:600}
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.lv i{width:10px;height:10px;border-radius:50%}
+.muted{color:var(--mut)}
+</style>
+<section>
+ <div class="w">
+  <div class="eb">Radar</div>
+  <h2>Les <em>14 concurrents</em> en un coup d'œil</h2>
+  <p class="lede">Dernier signal repéré par acteur. « Calme » = rien de public trouvé sur 30 jours.</p>
+  <div class="tw"><table class="stack"><thead><tr><th>Concurrent</th><th>Segment</th><th>Dernier signal</th><th>Date</th><th>Niveau</th></tr></thead><tbody id="radar"></tbody></table></div>
+ </div>
+</section>
+
+<style>
+.bcs{background:var(--lav)}
+.bc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.bx{border-radius:24px;padding:26px;background:var(--card)}
+.bx h3{font-size:22px;margin-bottom:10px}
+.bx ul{margin:0;padding-left:18px}
+.bx li{margin:8px 0}
+@media(max-width:760px){.bc{grid-template-columns:1fr}}
+</style>
+<section class="bcs">
+ <div class="w">
+  <div class="eb">Battlecard</div>
+  <h2>Face à « <em>leur IA fait tout</em> »</h2>
+  <p class="lede">KAI, Abigail, Jaice, MCP : un prospect va te citer un de ces noms. De quoi reprendre la main.</p>
+  <div class="bc">
+   <div class="bx"><h3>Questions qui recadrent</h3><ul>
+    <li>« C'est en beta ? Quel prix après ? » KAI est gratuit pendant la beta, le tarif suivant n'est pas annoncé.</li>
+    <li>« Qui valide les créateurs ? » Kolsquare a lui-même posé que son IA ne choisit jamais seule.</li>
+    <li>« L'IA trouve des profils, mais qui produit le contenu et les ventes ? » Ramène sur la communauté de créateurs qui postulent et le contenu réutilisable.</li>
+   </ul></div>
+   <div class="bx"><h3>Ton atout à vérifier</h3><ul>
+    <li>Le site Skeepers annonce un agent IA qui orchestre les campagnes de bout en bout, 500 000+ créateurs vérifiés et 4,2/5 sur G2. Fais-toi confirmer par le produit ce qui est disponible aujourd'hui avant de le pitcher.</li>
+    <li>Prépare une réponse écrite sur le rachat d'Upfluence pour les comptes qui l'utilisent.</li>
+   </ul></div>
   </div>
+ </div>
+</section>
 
-  <!-- ============ ÉDITO ============ -->
-  <section id="edito">
-    <div class="edito-card">
-      <div class="edito-tag">Synthèse du jour · Influence</div>
-      <h2>En six semaines, <em>Upfluence</em>, <em>Traackr</em>, <em>CreatorIQ</em> et <em>Kolsquare</em> ont tous sorti leur IA. Skeepers répond par l'<em>humain certifié</em> — il faut maintenant le transformer en argument de vente.</h2>
-      <p>
-        <strong>(1) La vague agentique est arrivée.</strong> Le 9 septembre, <strong>Upfluence</strong> a basculé sa plateforme en mode « fully agentic » autour de son agent <em>Jaice</em> : brief, recherche de créateurs, prise de contact, négociation des tarifs, validations et reporting, avec escalade vers un humain en cas de doute. Promesse affichée : une campagne lancée en 5 minutes au lieu de 6 semaines (chiffre de l'éditeur). Le 23 septembre, <strong>Traackr</strong> a lancé <em>Abigail</em>, un « stratège IA » pour les grands comptes, avec 75% de temps de sourcing gagné revendiqué par ses clients bêta. Le 13 octobre, <strong>CreatorIQ</strong> a dévoilé <em>Q</em> : seul l'agent d'analyse est disponible aujourd'hui, la partie recherche → recrutement → mise en place de campagne est annoncée pour début 2027. Le 21 octobre, <strong>Kolsquare</strong> a déployé son <em>AI Smart Search</em> avec recherche de profils similaires. <strong>Favikon</strong> se branche, lui, directement dans Claude et ChatGPT via MCP.
-      </p>
-      <p>
-        <strong>(2) Le marché accélère mais coûte plus cher.</strong> Selon l'étude Kolsquare 2026/2027 (1 123 décideurs, 7 marchés européens), <strong>89% des organisations vont augmenter leur budget influence</strong>, contre 75% un an plus tôt. Mais la hausse des coûts devient le premier frein cité (29,4%). En France, l'économie des créateurs atteint <strong>10,1 Md$ en 2026 (+23,7%)</strong> selon le Creator Economy Report présenté à la Paris Creator Week (4-5 novembre), où <strong>Influence4You</strong> a reçu le prix de la « meilleure plateforme d'influence marketing de l'année ».
-      </p>
-      <p>
-        <strong>(3) Le contre-pied Skeepers.</strong> Le 30 septembre, Skeepers a cofondé avec Grain de Malice, Publicis Lille et Human Bureau le label <strong>« Influence Humaine Certifiée »</strong> : vérification d'identité et création non générative des créateurs. C'est le seul narratif différenciant face à la vague d'agents. Sauf qu'aujourd'hui, il n'existe ni dans les battlecards, ni dans le pitch. <strong>Priorité de la semaine</strong> : transformer ce label en preuve commerciale (« vos contenus sont faits par de vrais humains, vérifiés »), tout en préparant une réponse à la question qui arrive dans chaque RDV : « et votre agent IA, c'est pour quand ? ».
-      </p>
-      <div class="edito-sig">— La rédaction du Veilleur · édition recentrée Influence + Brand Communities</div>
-    </div>
-  </section>
 
-  <!-- ============ BENCHMARK SKEEPERS INFLUENCE ============ -->
-  <section id="benchmark">
-    <div class="section-header">
-      <div class="section-eyebrow">Où se situe Skeepers</div>
-      <h2 class="section-title">Benchmark <em>maison.</em></h2>
-      <p class="section-description">Positionnement de Skeepers Influence face aux mouvements de la semaine. Vue consolidée pour savoir où on gagne, où on défend, où on attaque.</p>
-    </div>
+<style>
+.fw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fg{background:var(--card);border-radius:24px;padding:24px;border:1px solid var(--line)}
+.fg h3{font-size:20px;margin-bottom:6px}
+.fg ul{margin:0;padding-left:18px}
+.fg li{margin:7px 0;font-size:15px}
+.fg li span{color:var(--mut)}
+.cp{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cp button{font:600 14px Inter,sans-serif;border-radius:30px;padding:11px 20px;border:1.5px solid var(--p);background:var(--p);color:#fff;cursor:pointer;min-height:44px;box-shadow:0 6px 18px rgba(0,111,245,.28)}
+.cp button:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.cp small{color:var(--mut)}
+@media(max-width:760px){.fw{grid-template-columns:1fr}}
+</style>
+<section class="sigs">
+ <div class="w">
+  <div class="eb">Sources à suivre</div>
+  <h2>Les <em>17 sources</em> à relire chaque mois</h2>
+  <p class="lede">Celles qui ont produit les signaux de cette édition. Le bouton copie la liste au format JSON pour ton fichier veille-config.json.</p>
+  <div class="fw" id="follow"></div>
+  <div class="cp"><button id="cpb" type="button">Copier pour veille-config.json</button><small id="cpm"></small></div>
+ </div>
+</section>
+<style>
+.bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bl div{background:var(--soft);border-radius:24px;padding:22px}
+.bl b{font:600 19px/1.25 Fraunces,Georgia,serif}
+.bl p{margin:8px 0 0;font-size:15px;color:var(--mut)}
+.srcs{margin-top:36px;font-size:13.5px;color:var(--mut)}
+.srcs ul{columns:2 320px;padding-left:18px}
+@media(max-width:860px){.bl{grid-template-columns:1fr}}
+</style>
+<section>
+ <div class="w">
+  <div class="eb">Limites</div>
+  <h2>Angles morts <em>de cette édition</em></h2>
+  <p class="lede">Ce que la veille n'a pas pu voir.</p>
+  <div class="bl" id="blind"></div>
+  <div class="srcs"><b>Sources</b><ul id="srcs"></ul></div>
+ </div>
+</section>
 
-    <div class="benchmark-card">
-      <div class="benchmark-header">
-        <div class="benchmark-brand-wrap">
-          <span class="skeepers-mark skeepers-mark-lg"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="8" cy="12" r="4.5" fill="white"/><circle cx="16" cy="12" r="4.5" fill="white" fill-opacity="0.55"/><circle cx="8" cy="12" r="1.6" fill="var(--skeepers-blue)"/><circle cx="16" cy="12" r="1.6" fill="var(--skeepers-blue)"/></svg></span>
-          <div>
-            <div class="benchmark-title">Skeepers <em>Influence</em></div>
-            <div class="benchmark-subtitle">Gifting · nano &amp; micro-influence · UGC · ex-Hivency &amp; Octoly</div>
-          </div>
-        </div>
-        <div class="benchmark-score">
-          <div class="benchmark-score-value">4,4</div>
-          <div class="benchmark-score-label">Note G2 · 87 avis</div>
-        </div>
-      </div>
+<script>
+{
+const race=[
+ ['Kolsquare',[[51.8/100,'MCP 08/07'],[94.2/100,'KAI 10/12',1]]],
+ ['HypeAuditor',[[68/100,'MCP sept.']]],
+ ['Traackr',[[72.9/100,'Abigail 24/09']]],
+ ['Upfluence',[[69/100,'Jaice sept.'],[91.5/100,'Awin 30/11',1]]]
+];
+// axe = juillet (0.5) → décembre (1)
+const pos=v=>((v-0.5)/0.5*100);
+document.getElementById('race').innerHTML=race.map(([n,ev])=>`<div class="rr"><span>${n}</span><div class="tr">${ev.map(([v,l,h])=>{const p=pos(v);return `<div class="dot${h?' hot':''}${p>85?' r':''}" style="left:${p}%"><i></i><em>${l}</em></div>`}).join('')}</div></div>`).join('');
 
-      <div class="benchmark-grid">
-        <div class="benchmark-stat">
-          <div class="benchmark-stat-label">G2 (marques)</div>
-          <div class="benchmark-stat-value">4,4<span style="font-size:18px;color:var(--grey-2);">/5</span></div>
-          <div class="benchmark-stat-delta positive">▲ 87 avis · au niveau d'Upfluence (4,6)</div>
-        </div>
-        <div class="benchmark-stat">
-          <div class="benchmark-stat-label">Capterra (marques)</div>
-          <div class="benchmark-stat-value">4,3<span style="font-size:18px;color:var(--grey-2);">/5</span></div>
-          <div class="benchmark-stat-delta neutral">→ 35 avis · peu de nouveaux avis</div>
-        </div>
-        <div class="benchmark-stat">
-          <div class="benchmark-stat-label">Trustpilot</div>
-          <div class="benchmark-stat-value">2,0<span style="font-size:18px;color:var(--grey-2);">/5</span></div>
-          <div class="benchmark-stat-delta negative">▼ 21 avis · voix des créateurs</div>
-        </div>
-        <div class="benchmark-stat">
-          <div class="benchmark-stat-label">Agent IA public</div>
-          <div class="benchmark-stat-value">0</div>
-          <div class="benchmark-stat-delta negative">▼ vs 4 concurrents sur 7</div>
-        </div>
-      </div>
+const todo=[
+ ['Comptes Upfluence','Lister tes prospects et clients équipés Upfluence','Le rachat par Awin crée une période de doute (feuille de route, interlocuteurs, prix). Bon moment pour proposer un point comparatif.'],
+ ['Enseignes avec magasins','Cibler les enseignes omnicanales','L\'étude Reech SocialVox donne 82 % des engagements retail aux enseignes physiques : argument d\'entrée pour une campagne créateurs centrée sur le magasin.'],
+ ['Interne','Caler ton discours sur l\'agent IA Skeepers','Skeepers annonce un agent IA qui orchestre les campagnes de bout en bout. Valide avec le produit ce que tu peux en montrer face à KAI et Jaice.']
+];
+document.getElementById('todo').innerHTML=todo.map(([t,h,p])=>`<div class="td"><span>${t}</span><b>${h}</b><p>${p}</p></div>`).join('');
 
-      <div class="benchmark-verdict">
-        <span class="benchmark-verdict-label">Lecture stratégique</span>
-        <strong>On gagne sur l'activation à grande échelle</strong> : gifting, nano et micro-influence, avis produits et UGC réutilisable. Kolsquare, Traackr et CreatorIQ vendent surtout de la donnée et du pilotage à des équipes qui font le travail elles-mêmes. <strong>On gagne sur l'authenticité</strong> : le label « Influence Humaine Certifiée » est un vrai différenciateur à l'heure des avatars IA, à condition de l'utiliser. <strong>On défend sur l'IA</strong> : quatre concurrents ont communiqué sur un agent entre septembre et octobre, Skeepers rien en public. Il faut une réponse claire (roadmap ou position assumée « l'humain d'abord »). <strong>On défend côté créateurs</strong> : 2,0/5 sur Trustpilot, c'est la réputation que voit un créateur avant de rejoindre la communauté. <strong>On attaque sur les marques qui veulent du volume sans équipe dédiée</strong> : beauté, food, DTC mid-market, typiquement là où un outil en self-service demande trop de temps.
-      </div>
-    </div>
-  </section>
+const sig=[
+ {lv:'r',tag:'Rouge · rachat',d:'30 nov. 2026',h:'Awin prend la majorité d\'Upfluence',
+  q:'Awin, plateforme de partenariats affiliés du groupe Axel Springer (30 000+ annonceurs), prend une participation majoritaire dans Upfluence. Les cofondateurs restent aux commandes. Upfluence revendique 1 500+ clients dans 70 pays et un agent IA, Jaice, autour duquel la plateforme a été reconstruite le 9 septembre. Le 25 nov., Upfluence annonçait aussi sa certification SOC 2 Type 2.',
+  w:'Aucun prix, calendrier d\'intégration, tarif combiné ni rebranding n\'est annoncé : les deux plateformes restent séparées. Pour les clients français, c\'est une période d\'incertitude sur la feuille de route et les prix.',
+  a:'Prospects équipés Upfluence, surtout DNVB et e-commerce orientés influence « organique » et contenu plutôt qu\'affiliation.',
+  p:'« Avec le rachat d\'Upfluence par Awin, beaucoup de marques refont le point sur leur outil influence. Je vous propose 20 minutes pour comparer, sans engagement. »',
+  s:'Agile Brand Guide (communiqué), Influencer Marketing Hub, Siècle Digital, Net Influencer, PPC Land, Tracxn'},
+ {lv:'r',tag:'Rouge · produit IA',d:'10 déc. 2026',h:'Kolsquare lance KAI, son assistant IA intégré',
+  q:'KAI transforme un brief écrit en shortlist de 20 profils max (Instagram, TikTok, YouTube, Facebook) avec une justification par profil, crée listes et campagnes après validation, rédige les messages et répond sur l\'audience, l\'engagement et l\'EMV. Beta pour tous les clients, gratuite, en 5 langues. Arrive après le MCP de juillet et un manifeste IA publié en novembre. KAI est déjà mis en avant sur la fiche G2 de Kolsquare.',
+  w:'Kolsquare impose le récit « IA contrôlée par l\'humain » sur les appels d\'offres Enterprise. Le tarif post-beta n\'est pas connu : risque de coût caché pour le client. Aucune couverture presse indépendante trouvée à ce jour : tout vient de Kolsquare.',
+  a:'Comptes en compétition avec Kolsquare : déplacer le débat de la recherche de profils vers la production de contenu et les résultats.',
+  p:'« L\'IA qui trouve des profils, tout le monde l\'aura en 2027. La vraie question : combien de contenus publiés et réutilisables par produit envoyé ? »',
+  s:'Blog Kolsquare FR et EN, page « L\'IA chez Kolsquare », fiche G2 Kolsquare (sources éditeur uniquement)'},
+ {lv:'o',tag:'Orange · visibilité',d:'10 déc. 2026',h:'Le comparatif des plateformes de Kolsquare ignore Skeepers',
+  q:'Kolsquare publie « Les meilleures plateformes de marketing d\'influence en 2026/2027 ». Huit outils comparés : Kolsquare, Influence4You, Upfluence, HypeAuditor, Favikon, Modash, CreatorIQ, Reech SocialVox. Skeepers n\'y figure pas. Kolsquare s\'y présente avec 2 000+ clients, un badge Leader G2 Winter 2027 et un hébergement des données dans l\'UE.',
+  w:'Ce type de page alimente Google et les réponses des assistants IA. Un prospect qui cherche « meilleure plateforme influence » tombe sur une liste où Skeepers est absent.',
+  a:'Remonter au marketing Skeepers (contenu comparatif, SEO/IA). En rendez-vous, demander quelles plateformes le prospect a déjà regardées.',
+  p:'',
+  s:'Blog Kolsquare (contenu éditeur)'},
+ {lv:'o',tag:'Orange · marché',d:'10 déc. 2026',h:'CreatorIQ Wrapped 2026 : l\'affiliation explose',
+  q:'Sur 1 300+ marques et agences, 81 900 campagnes et 158 pays, CreatorIQ mesure 145,6 M$ de ventes via liens affiliés (+302 % sur un an), 814 000 créateurs activés (+51 %) et Instagram à 62,1 % des publications. Les paiements directs aux créateurs reculent de 1 %, à 171,2 M$.',
+  w:'Le marché tire l\'influence vers la mesure des ventes, et la rémunération fixe des créateurs stagne. Les marques vont demander des preuves de ROI plus serrées.',
+  a:'Chiffre d\'accroche pour les directeurs e-commerce : l\'influence se pilote désormais comme un canal de vente.',
+  p:'« Les ventes générées par lien affilié ont été multipliées par 4 en un an chez les grandes marques. Où en êtes-vous sur la mesure des ventes de vos campagnes ? »',
+  s:'MarTech Cube (communiqué), Net Influencer, Affiverse, Les Gens d\'Internet'},
+ {lv:'o',tag:'Orange · marché',d:'4 déc. 2026',h:'Fêtes 2026 : les petits créateurs gagnent des partenariats',
+  q:'Selon Digiday, 41 % des créateurs de moins de 50 000 abonnés ont eu plus de partenariats que l\'an dernier, quand les plus gros en ont eu moins. Les données Traackr (230 000 créateurs) montrent un Black Friday lancé plus tôt : +62 % de contenus en octobre, puis -25 % en novembre. TikTok annonce plus d\'1 Md$ de ventes générées par les créateurs aux États-Unis pendant son Black Friday.',
+  w:'L\'IA permet aux marques de répartir le budget sur beaucoup plus de créateurs : c\'est le terrain des micro et nano-créateurs.',
+  a:'Argument chiffré pour une communauté de micro-créateurs : les marques diversifient, les gros comptes perdent du pouvoir de négociation.',
+  p:'« Pendant les fêtes, 4 créateurs sur 10 de moins de 50 000 abonnés ont signé plus de partenariats qu\'en 2025. Les marques misent sur le volume de petits créateurs. »',
+  s:'Digiday, Modern Retail'},
+ {lv:'o',tag:'Orange · étude',d:'12 nov. 2026',h:'Reech SocialVox : les enseignes physiques captent 82 % des engagements',
+  q:'Étude sur 381 000 contenus créateurs et 26 milliards d\'impressions pour 250+ acteurs du retail (juil. 2025 → juin 2026). Les enseignes omnicanales concentrent 82 % des engagements, contre 18 % pour les pure players. Sephora, IKEA et Fnac en tête. Reech a aussi remporté le budget influence d\'Intermarché.',
+  w:'SocialVox se positionne en expert retail. Publiée 4 jours avant la fenêtre, mais l\'étude circule encore dans la presse.',
+  a:'Enseignes avec magasins : proposer des campagnes créateurs qui mettent en scène le point de vente (visites, nouveautés en rayon, contenus réutilisables).',
+  p:'« 82 % des engagements retail vont aux enseignes qui ont des magasins. Vos points de vente sont votre meilleur sujet de contenu. »',
+  s:'Toute la Franchise, J\'ai un pote dans la com, The Media Leader FR'},
+ {lv:'b',tag:'Bleu · repositionnement',d:'8 déc. 2026',h:'Le groupe Olyn devient WOO, agence intégrée',
+  q:'Olyn reprend le nom WOO et regroupe social media, influence, CRM, brand content et média sous une seule agence, avec YOO (UGC) et Sonar (écoute consommateurs). Nouvelle signature « The Social Network ». Le groupe a réalisé 45 M€ de chiffre d\'affaires en 2025, prévoit 55 M€ en 2026 et vise le doublement d\'ici trois ans.',
+  w:'WOO vend « un seul brief, une seule équipe » et a les moyens de grossir : concurrent direct sur les grands comptes beauté qui veulent externaliser.',
+  a:'Face à WOO : jouer l\'autonomie de la marque avec une plateforme, contre la dépendance à une agence.',
+  p:'',
+  s:'Les Gens d\'Internet, CB News, The Media Leader FR, blog WOO'},
+ {lv:'b',tag:'Bleu · liste à prospecter',d:'7 déc. 2026',h:'Le top 10 beauté de Kolsquare, une liste prête à l\'emploi',
+  q:'Classement par EMV (juil.-sept. 2026). Instagram : L\'Oréal Paris, Sephora, Rhode, YSL Beauty, Dior Beauty, Charlotte Tilbury, Maybelline, Huda Beauty, NYX, Sephora Collection. TikTok ajoute Too Faced, Rare Beauty, Lancôme et Erborian. Le top 100 complet est téléchargeable chez Kolsquare.',
+  w:'Ces marques sont exposées en permanence aux commerciaux Kolsquare. Les marques classées 11 à 100 sont souvent moins sollicitées.',
+  a:'Croiser le top 100 avec ton CRM : viser les marques en forte progression TikTok qui ne sont pas encore clientes.',
+  p:'',
+  s:'Blog Kolsquare (classement)'}
+];
+document.getElementById('sig').innerHTML=sig.map(x=>`<article class="sc"><div class="sh"><span class="tag t-${x.lv}">${x.tag}</span><span class="date">${x.d}</span><h3>${x.h}</h3></div>
+<div><h4>Ce qui s'est passé</h4><p>${x.q}</p><h4>Ce que ça change pour Skeepers</h4><p>${x.w}</p></div>
+<div class="ang"><h4>Angle prospection</h4><p>${x.a}</p>${x.p?`<div class="pitch">${x.p}</div>`:''}</div>
+<div class="src">Sources : ${x.s}</div></article>`).join('');
 
-  <!-- ============ CONCURRENTS ============ -->
-  <section id="concurrents">
-    <div class="section-header">
-      <div class="section-eyebrow">À la une</div>
-      <h2 class="section-title">Ce qui bouge <em>chez les concurrents.</em></h2>
-      <p class="section-description">Quatre segments : les plateformes Influence FR/EU (concurrence directe en RDV), les plateformes mondiales Enterprise / DTC (pression sur l'IA et les grands comptes) les agences d'influence (alternative « tout délégué ») et les marketplaces UGC low-cost.</p>
-    </div>
+const C={r:['var(--red)','Rouge'],o:['#D98200','Orange'],b:['var(--p)','Bleu'],c:['#b8b4c9','Calme']};
+const rad=[
+ ['Kolsquare','1 · Leader EU','KAI en beta, comparatif des plateformes sans Skeepers, top beauté Q3','10/12','r'],
+ ['Upfluence','3 · Analytics','Rachat majoritaire par Awin ; SOC 2 Type 2','30/11','r'],
+ ['CreatorIQ','1 · Leader EU','Wrapped 2026 (affiliation +302 %)','10/12','o'],
+ ['Reech / SocialVox','2 · FR','Étude influence & retail','12/11','o'],
+ ['Traackr','1 · Leader EU','Données Black Friday reprises par Digiday','04/12','b'],
+ ['WOO / YOO','2 · FR','Olyn devient WOO ; CA 55 M€ prévu en 2026','08/12','b'],
+ ['Influence4You','2 · FR','Prix « meilleure plateforme 2026 » (INfluencia)','04/11','b'],
+ ['HypeAuditor','3 · Analytics','MCP lancé en sept. ; digest de novembre','sept.','c'],
+ ['Lefty','1 · Leader EU','','','c'],
+ ['Modash','3 · Analytics','','','c'],
+ ['Favikon','3 · Analytics','','','c'],
+ ['Sampleo','2 · FR','','','c'],
+ ['Youdji','2 · FR','','','c'],
+ ['Hemblem','2 · FR','','','c']
+];
+document.getElementById('radar').innerHTML=rad.map(([n,s,t,d,l])=>`<tr><td><b>${n}</b></td><td class="muted">${s}</td><td>${t||'<span class="muted">Rien de public trouvé</span>'}</td><td>${d||'—'}</td><td><span class="lv"><i style="background:${C[l][0]}"></i>${C[l][1]}</span></td></tr>`).join('');
 
-    <div class="segment-label">
-      <span class="segment-badge">Segment 1</span>
-      <span style="font-family:var(--font-serif);font-size:20px;">Plateformes Influence FR / Europe</span>
-      <span class="segment-description">Concurrents directs de Skeepers Influence sur le marché français</span>
-    </div>
-    <div class="competitor-grid">
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Kolsquare</div>
-            <div class="competitor-sub">Influence Marketing · Paris · groupe team.blue · B Corp</div>
-          </div>
-          <span class="momentum-pill up">↗ Consolidation + IA</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-product">Produit</span>
-          <div class="news-title">AI Smart Search + recherche de profils similaires (21 oct.)</div>
-          <div class="news-summary">Nouvelle recherche qui comprend l'intention et suggère des profils similaires, déployée pour tous les utilisateurs le 21 octobre. L'ancienne recherche reste accessible jusqu'à début novembre.</div>
-          <div class="news-meta">
-            <a href="https://www.kolsquare.com/fr/blog/la-nouvelle-ai-smart-search-de-kolsquare-reflechit-a-votre-place" target="_blank" rel="noopener">kolsquare.com · 21 oct. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-news">Étude</span>
-          <div class="news-title">89% des marques vont augmenter leur budget influence</div>
-          <div class="news-summary">Étude 2026/2027 (1 123 décideurs, 7 marchés européens, terrain mai-juin 2026) : 89% prévoient une hausse sur 12 mois, contre 75% un an plus tôt et 54% en 2024. Le Budget Report 2027 (19 oct.) pointe la hausse des coûts comme premier frein : 29,4%, et 33% dans les entreprises de moins de 50 salariés. <strong>Arme de génération de leads massive.</strong></div>
-          <div class="news-meta">
-            <a href="https://www.kolsquare.com/en/free-ressources/the-future-of-influencer-marketing-2026-2027" target="_blank" rel="noopener">kolsquare.com · 15 sept. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-partnership">M&amp;A</span>
-          <div class="news-title">Storyclash (jan. 2026) + Inflead (déc. 2025) intégrés</div>
-          <div class="news-summary">Après Woomio en 2024, Kolsquare a racheté Inflead (déc. 2025) puis l'autrichien Storyclash (jan. 2026) pour la région DACH. Il revendique plus de 2 000 marques et agences, avec <strong>168 salariés</strong> fin octobre 2026 (Tracxn). Point fort : France, Espagne, Italie.</div>
-          <div class="news-meta">
-            <a href="https://www.trysignalbase.com/news/acquisitions/inflead-acquired-by-kolsquare-acquisition" target="_blank" rel="noopener">Signalbase · Tracxn · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Upfluence</div>
-            <div class="competitor-sub">Influence + affiliation · Paris / New York · e-commerce &amp; Shopify</div>
-          </div>
-          <span class="momentum-pill up">↗ Tout agentique</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-product">Produit</span>
-          <div class="news-title">Plateforme « fully agentic » autour de Jaice (9-11 sept.)</div>
-          <div class="news-summary">Jaice rédige les briefs, sélectionne et contacte les créateurs, négocie les tarifs, gère validations, paiements et reporting, avec escalade vers un humain en cas de doute. Promesse : « de 6 semaines à 5 minutes ». Ce sont les chiffres de l'éditeur, non vérifiés.</div>
-          <div class="news-meta">
-            <a href="https://www.netinfluencer.com/upfluence-turns-its-creator-marketing-platform-fully-agentic-betting-ai-can-run-campaigns-end-to-end/" target="_blank" rel="noopener">Net Influencer · AdExchanger · sept. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-news">Finance</span>
-          <div class="news-title">Rentable, sans levée de fonds externe en 2026</div>
-          <div class="news-summary">Upfluence finance sa croissance sur fonds propres et prépare un produit publicitaire programmatique (TikTok, YouTube, Instagram). Revers : moins de moyens que CreatorIQ ou Sprout Social pour tenir la course à l'IA.</div>
-          <div class="news-meta">
-            <a href="https://yespress.io/upfluence" target="_blank" rel="noopener">YesPress · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-review">Avis</span>
-          <div class="news-title">4,6/5 sur G2, mais plaintes Trustpilot sur l'engagement</div>
-          <div class="news-summary">G2 : 4,6/5 (139 avis). Sur Trustpilot, la plainte principale concerne le verrouillage contractuel et le renouvellement automatique. Les tarifs ne sont pas publiés et passent par une démo.</div>
-          <div class="news-meta">
-            <a href="https://syncly.app/blog/8-best-upfluence-alternatives-for-2026" target="_blank" rel="noopener">G2 · Syncly · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-partnership">Offre FR</span>
-          <div class="news-title">Marketplace créateurs + agence intégrée + MCP</div>
-          <div class="news-summary">Le site FR revendique plus de 12 millions de créateurs, une marketplace où les créateurs postulent aux campagnes, une offre agence (Upfluence pilote les campagnes pour la marque), des paiements avec vérification KYC et une API + MCP. Logos affichés : Nocibé, Lacoste, Amazon, Netflix. Promesse : 8 heures de travail ramenées à 8 minutes (chiffre éditeur).</div>
-          <div class="news-meta">
-            <a href="https://www.upfluence.com/fr/" target="_blank" rel="noopener">upfluence.com/fr · oct. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-      </div>
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Favikon</div>
-            <div class="competitor-sub">Influence &amp; B2B creators · Paris · self-serve</div>
-          </div>
-          <span class="momentum-pill up">↗ IA connectée</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-product">Produit</span>
-          <div class="news-title">Connecteur MCP pour Claude (et ChatGPT, Gemini)</div>
-          <div class="news-summary">Favikon se branche dans Claude comme connecteur personnalisé : plus de 10M de profils sur 9 réseaux, rafraîchis toutes les 24 h. Son agent « Favy » est aussi intégré à l'app. <strong>La recherche de créateurs se fait désormais directement dans l'assistant IA du marketeur.</strong></div>
-          <div class="news-meta">
-            <a href="https://www.favikon.com/favlab/connect-favikon-mcp-claude" target="_blank" rel="noopener">favikon.com · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-pricing">Pricing</span>
-          <div class="news-title">Entrée à 79 $/mois, médiane du marché à 199 $</div>
-          <div class="news-summary">Prix d'entrée relevé à 79 $/mois en mensuel (Toolradar, 20 oct. 2026), offre Pro à 199 $/mois (iTechGuides, 22 sept.). Essai de 7 jours, pas d'offre gratuite. Concurrent direct sur les PME et les agences.</div>
-          <div class="news-meta">
-            <a href="https://toolradar.com/tools/favikon" target="_blank" rel="noopener">Toolradar · oct. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-review">Positionnement</span>
-          <div class="news-title">Seul acteur avec couverture LinkedIn / Substack</div>
-          <div class="news-summary">Favikon revendique une couverture B2B complète (LinkedIn, Substack) et plus de 150 000 classements dans 600 niches. G2 : 4,5/5 (10 avis). Influence B2B : terrain que Skeepers ne couvre pas.</div>
-          <div class="news-meta">
-            <a href="https://www.g2.com/products/Favikon/reviews" target="_blank" rel="noopener">G2 · favikon.com · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Influence4You</div>
-            <div class="competitor-sub">Plateforme Influence · Paris · SaaS depuis 2023</div>
-          </div>
-          <span class="momentum-pill up">↗ Primé PCW 2026</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-news">Award</span>
-          <div class="news-title">« Meilleure plateforme d'influence marketing 2026 »</div>
-          <div class="news-summary">Prix reçu le 4 novembre sur la scène de la Paris Creator Week (Grand Prix de l'INfluence, INfluencia), trois ans après son passage au SaaS. Jury sensible à la réunion de tous les leviers dans un outil simple.</div>
-          <div class="news-meta">
-            <a href="https://gensdinternet.fr/?p=47237" target="_blank" rel="noopener">Les Gens d'Internet · 9 nov. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-pricing">Pricing</span>
-          <div class="news-title">Modulaire : 590 €/mois (Discovery) → ~1 990 €/mois</div>
-          <div class="news-summary">Module Discovery à 590 €/mois (engagement 3 mois), 490 € sur 24 mois, pack complet autour de 1 990 €/mois. Il existe aussi une offre gratuite. Tarif transparent : argument fort en mid-market.</div>
-          <div class="news-meta">
-            <a href="https://www.influencer-hero.com/de/blogs/influence4you-pricing" target="_blank" rel="noopener">Influencer Hero · août 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-    </div>
+const blind=[
+ ['Gmail sans newsletters concurrentes','La boîte connectée est ta boîte perso : aucune newsletter des 14 concurrents dedans. Abonne une adresse dédiée ou connecte ta messagerie pro.'],
+ ['Offres d\'emploi sans date','Kolsquare affiche des postes commerciaux France (Account Executive, BDR), mais leur date de publication n\'est pas vérifiable. LinkedIn reste non couvert.'],
+ ['KAI sans source indépendante','Tout ce qu\'on sait de KAI vient de Kolsquare. À recouper dès qu\'un média ou un client en parle.'],
+ ['6 acteurs silencieux','Lefty, Modash, Favikon, Sampleo, Youdji, Hemblem : rien trouvé. Pour Sampleo, Youdji et Hemblem, le statut « à vérifier » de ta config reste ouvert.']
+];
+document.getElementById('blind').innerHTML=blind.map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join('');
 
-    <div class="segment-label">
-      <span class="segment-badge">Segment 2</span>
-      <span style="font-family:var(--font-serif);font-size:20px;">Plateformes mondiales Enterprise &amp; DTC</span>
-      <span class="segment-description">Ceux qui imposent le standard IA et le niveau des grands comptes</span>
-    </div>
-    <div class="competitor-grid">
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">CreatorIQ</div>
-            <div class="competitor-sub">Enterprise · Los Angeles · leader IDC MarketScape</div>
-          </div>
-          <span class="momentum-pill up">↗ IA annoncée</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-product">Produit</span>
-          <div class="news-title">Q + MeasureIQ + SafeIQ (CreatorIQ Connect, 13 oct.)</div>
-          <div class="news-summary">Q est un système agentique prévu pour couvrir recherche, recrutement et mise en place de campagnes. <strong>Aujourd'hui, seul l'agent d'analyse est disponible</strong> (dans MeasureIQ : plus de 32 KPI, plus de 37 axes d'analyse). Le reste est prévu début 2027. Compatible MCP.</div>
-          <div class="news-meta">
-            <a href="https://www.netinfluencer.com/creatoriq-launches-agentic-ai-system-q-for-creator-marketing-discovery-and-measurement/" target="_blank" rel="noopener">Net Influencer · 14 oct. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-news">Étude</span>
-          <div class="news-title">Le contenu créateur alimente 44% des créas en média payant</div>
-          <div class="news-summary">Rapport Creator-Powered Funnel (juin 2026) : le contenu créateur devient la base de la publicité des grands comptes. Les dépenses en publicité créateur sont projetées à 44 Md$ en 2026 (IAB).</div>
-          <div class="news-meta">
-            <a href="https://creatoriq.com/press/releases/creator-powered-funnel-report-2026" target="_blank" rel="noopener">creatoriq.com · 10 juin 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Traackr</div>
-            <div class="competitor-sub">Enterprise · beauté &amp; luxe · Boston / Paris</div>
-          </div>
-          <span class="momentum-pill up">↗ IA lancée</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-product">Produit</span>
-          <div class="news-title">Abigail, « stratège IA » pour les grands comptes (23 sept.)</div>
-          <div class="news-summary">Entraînée sur plus de 10 ans de décisions stratégiques Traackr, avec API dédiée. Résultats bêta annoncés : 75% de temps de sourcing en moins et 90% des créateurs proposés validés par le client, contre 60% avant (chiffres de l'éditeur).</div>
-          <div class="news-meta">
-            <a href="https://www.netinfluencer.com/?p=53747" target="_blank" rel="noopener">Net Influencer · sept. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-news">Contenu</span>
-          <div class="news-title">Prédictions 2027 + classements de marques en temps réel</div>
-          <div class="news-summary">Traackr publie ses prévisions 2027 sur l'advocacy des créateurs (20 oct.) et ses classements de performance par marque. Très présent en beauté, l'univers de L'Oréal ou Pierre Fabre.</div>
-          <div class="news-meta">
-            <a href="https://www.traackr.com" target="_blank" rel="noopener">traackr.com · oct. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">GRIN</div>
-            <div class="competitor-sub">Creator management · Sacramento · DTC</div>
-          </div>
-          <span class="momentum-pill flat">→ Self-serve</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-pricing">Modèle</span>
-          <div class="news-title">Accès self-serve sans démo ni contrat (27 jan. 2026)</div>
-          <div class="news-summary">GRIN supprime la démo et l'engagement long. Il ajoute Social Listening et un hub d'affiliation, avec son assistant agentique Gia (mai 2025). Signal : <strong>pression sur les prix et sur l'engagement</strong> pour tout le marché.</div>
-          <div class="news-meta">
-            <a href="https://www.businesswire.com/news/home/20260127539452/en/GRIN-Opens-Instant-Self-Serve-Access-to-Its-Creator-Marketing-Platform" target="_blank" rel="noopener">Business Wire · 27 jan. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-hiring">Effectifs</span>
-          <div class="news-title">−3% sur un an</div>
-          <div class="news-summary">Effectifs en léger recul sur 12 mois (+4% sur 6 mois). Les avis Capterra mentionnent un suivi lent et des bugs non résolus.</div>
-          <div class="news-meta">
-            <a href="https://simplify.jobs/c/GRIN" target="_blank" rel="noopener">Simplify · Capterra · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Influenster</div>
-            <div class="competitor-sub">Communauté avis &amp; sampling · NYC · groupe Bazaarvoice</div>
-          </div>
-          <span class="momentum-pill down">↘ Sentiment en baisse</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-review">Sentiment</span>
-          <div class="news-title">Trustpilot 2,5/5 (120 avis) : la « nouvelle version » critiquée</div>
-          <div class="news-summary">Les membres se plaignent de tâches à refaire, de suppression d'avis négatifs et d'un service client plus lent. Modèle VoxBox (produit offert contre un avis) inchangé. Rattaché à Bazaarvoice.</div>
-          <div class="news-meta">
-            <a href="https://se.trustpilot.com/review/influenster.com" target="_blank" rel="noopener">Trustpilot · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="segment-label">
-      <span class="segment-badge">Segment 3</span>
-      <span style="font-family:var(--font-serif);font-size:20px;">Agences d'influence</span>
-      <span class="segment-description">Concurrents indirects : les marques qui sous-traitent tout, de la stratégie à l'exécution</span>
-    </div>
-    <div class="competitor-grid">
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">BeInfluence</div>
-            <div class="competitor-sub">Agence d'influence · Bruxelles, Paris, Londres, Genève</div>
-          </div>
-          <span class="momentum-pill up">↗ Agence primée</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-news">Taille</span>
-          <div class="news-title">65 personnes, 14,5 M€ de CA, activité doublée en 2025</div>
-          <div class="news-summary">Agence indépendante installée à Paris depuis 2021. Réorganisée après avoir doublé son activité en 2025. Plus de 2 000 campagnes, plus de 20 000 créateurs activés, 5 M€ de social ads gérés (chiffres de l'agence).</div>
-          <div class="news-meta">
-            <a href="https://www.cbnews.fr/lq5701406c/agences-dinfluence-le-grand-momentum.html" target="_blank" rel="noopener">CB News · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-review">Références</span>
-          <div class="news-title">Carrefour, Amazon, Commission européenne, Pernod Ricard, Decathlon</div>
-          <div class="news-summary">Aussi : Bouygues Telecom, Henkel, Bel, Peugeot, Groupe SEB, BNP Paribas, Burger King. Se présente comme « l'agence d'influence la plus récompensée d'Europe » : un Crayon D&AD et plus de 20 prix en 24 mois.</div>
-          <div class="news-meta">
-            <a href="https://www.beinfluence.eu/fr" target="_blank" rel="noopener">beinfluence.eu · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-product">Outils</span>
-          <div class="news-title">Utilise Kolsquare : l'IA a fait passer la collecte de données de 90% à 30% du temps</div>
-          <div class="news-summary">Étude de cas publiée par Kolsquare : l'IA a libéré les équipes, mais en test l'humain a mieux sélectionné les influenceurs que l'IA. Offre 360° : influence, social ads, UGC, événementiel et box RP.</div>
-          <div class="news-meta">
-            <a href="https://www.kolsquare.com/fr/blog/30-de-collecte-70-de-reflexion-ce-que-lia-a-change-chez-beinfluence" target="_blank" rel="noopener">kolsquare.com · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="segment-label">
-      <span class="segment-badge">Segment 4</span>
-      <span style="font-family:var(--font-serif);font-size:20px;">Marketplaces UGC &amp; influence locale</span>
-      <span class="segment-description">Offres low-cost / self-serve qui tirent les prix vers le bas</span>
-    </div>
-    <div class="competitor-grid">
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Youdji</div>
-            <div class="competitor-sub">Marketplace UGC · self-serve · FR / Europe</div>
-          </div>
-          <span class="momentum-pill up">↗ Gratuit pour les marques</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-pricing">Modèle</span>
-          <div class="news-title">Gratuit pour les marques : on paie le créateur, environ 150 € HT la vidéo</div>
-          <div class="news-summary">Sans abonnement, sans carte bancaire, sans frais ajoutés au prix du créateur. Le créateur fixe son tarif : comptez environ 150 € HT par vidéo, 150-200 € avec script et montage. Paiement sécurisé par séquestre, contrats et factures intégrés. Seule option payante : les « campagnes IA » (la première est offerte).</div>
-          <div class="news-meta">
-            <a href="https://youdji.com/fr" target="_blank" rel="noopener">youdji.com · nov. 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-review">Volume</span>
-          <div class="news-title">Plus de 3 000 marques et agences, environ 12 800 créateurs vérifiés</div>
-          <div class="news-summary">Plus de 6 M$ versés aux créateurs, 4,9/5 de note moyenne, livraison en moins d'une semaine (chiffres éditeur). Logos affichés : Yves Rocher, Caisse d'Épargne, Castorama, Deezer, Alan, Publicis, TBWA.</div>
-          <div class="news-meta">
-            <a href="https://youdji.com/fr" target="_blank" rel="noopener">youdji.com · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment active"></span></span>
-          </div>
-        </div>
-      </div>
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Hemblem</div>
-            <div class="competitor-sub">Influence locale CHR · app créateurs · Paris / métropoles</div>
-          </div>
-          <span class="momentum-pill flat">→ Niche locale</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-pricing">Pricing</span>
-          <div class="news-title">390 € HT/mois (30 influenceurs max), 990 € en illimité</div>
-          <div class="news-summary">Restaurants, hôtels, bars, instituts : influenceurs (à partir de 10 000 abonnés) et créateurs UGC viennent tester l'établissement contre une expérience gratuite. Promesse : « ce qu'une agence facture 2 500 € ».</div>
-          <div class="news-meta">
-            <a href="https://www.hemblem.com/" target="_blank" rel="noopener">hemblem.com · Influence4You · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-news">Concurrence</span>
-          <div class="news-title">Influence4You l'attaque de front à 199 €/mois en illimité</div>
-          <div class="news-summary">Influence4You publie une page « Pourquoi Influence4You plutôt qu'Hemblem » : test gratuit, sans engagement, influenceurs illimités. <strong>Hors cible Skeepers</strong> (commerces locaux), mais révélateur de la baisse des prix.</div>
-          <div class="news-meta">
-            <a href="https://www.influence4you.com/influence-locale/commerces-locaux" target="_blank" rel="noopener">influence4you.com · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="brand-communities">
-    <div class="section-header">
-      <div class="section-eyebrow">Front voisin · Brand Communities</div>
-      <h2 class="section-title">L'advocacy <em>devient</em> un système.</h2>
-      <p class="section-description">Section autonome dédiée à Skeepers Brand Communities (skeepers.io/fr/brand-communities). Une mini-veille à part entière : édito sectoriel, benchmark, concurrents, signaux faibles. Le marché des plateformes communautaires (sampling, co-création, ambassadeurs) est en pleine recomposition.</p>
-    </div>
-
-    <div class="edito-card" style="margin-bottom:48px;">
-      <div class="edito-tag">Édito sectoriel · Brand Communities</div>
-      <h2>Pendant que <em>Influitive</em> vacille et que <em>Vesta</em> disparaît dans TINT, le terrain est libre.</h2>
-      <p>
-        2026 acte une bascule : l'advocacy n'est plus une campagne ponctuelle, c'est devenu un système d'alimentation continu en UGC, en feedback produit et en social proof. C'est exactement le terrain de Skeepers Brand Communities. Or les deux historiques mondiaux du segment sont en zone rouge. Influitive, pionnier depuis 2010, a été acquis fin 2025 par Jigsaw (ESW Capital), suivi de licenciements rapides et de plaintes Capterra/G2 sur la disparition du support client. Vesta, leader US de la community-powered marketing, a été absorbé par TINT en mai 2023 et a perdu sa visibilité de marque. SocialLadder reste solide sur le DTC (American Eagle, Kendra Scott, 500+ marques), mais reste US-centric. Skeepers a une fenêtre de 6 à 12 mois pour positionner Brand Communities comme la référence européenne sampling + co-création + advocacy, avec un atout unique : la base de 500 000+ créateurs/consommateurs déjà active sur Skeepers Influence.
-      </p>
-      <div class="edito-sig">— La rédaction du Veilleur, assistée par Claude</div>
-    </div>
-
-    <div class="benchmark-card" style="margin-bottom:48px;">
-      <div class="benchmark-header">
-        <div class="benchmark-brand-wrap">
-          <div class="skeepers-mark skeepers-mark-lg">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none">
-              <circle cx="8" cy="12" r="4.5" fill="white"/>
-              <circle cx="16" cy="12" r="4.5" fill="white" fill-opacity="0.55"/>
-              <circle cx="8" cy="12" r="1.6" fill="var(--skeepers-blue)"/>
-              <circle cx="16" cy="12" r="1.6" fill="var(--skeepers-blue)"/>
-            </svg>
-          </div>
-          <div>
-            <div class="benchmark-title">Skeepers <em>Brand Communities</em></div>
-            <div class="benchmark-subtitle">Communauté consommateurs · sampling · co-création · advocacy</div>
-          </div>
-        </div>
-        <div class="benchmark-score">
-          <div class="benchmark-score-value">+</div>
-          <div class="benchmark-score-label">Fenêtre de marché ouverte</div>
-        </div>
-      </div>
-
-      <div class="benchmark-grid">
-        <div class="benchmark-stat">
-          <div class="benchmark-stat-label">Communauté active</div>
-          <div class="benchmark-stat-value">500K+</div>
-          <div class="benchmark-stat-delta positive">▲ Mutualisée Influence + Brand</div>
-        </div>
-        <div class="benchmark-stat">
-          <div class="benchmark-stat-label">Cas d'usage couverts</div>
-          <div class="benchmark-stat-value">5</div>
-          <div class="benchmark-stat-delta positive">▲ Sampling, co-création, UGC, test, advocacy</div>
-        </div>
-        <div class="benchmark-stat">
-          <div class="benchmark-stat-label">Concurrents suivis</div>
-          <div class="benchmark-stat-value">2</div>
-          <div class="benchmark-stat-delta positive">▲ Influitive · Vesta absorbés</div>
-        </div>
-        <div class="benchmark-stat">
-          <div class="benchmark-stat-label">Couverture européenne</div>
-          <div class="benchmark-stat-value">FR/EU</div>
-          <div class="benchmark-stat-delta positive">▲ vs concurrents US-centric</div>
-        </div>
-      </div>
-
-      <div class="benchmark-verdict">
-        <span class="benchmark-verdict-label">Lecture stratégique Brand Communities</span>
-        <strong>On gagne sur la maturité européenne</strong> : la combinaison « communauté de 500 000+ créateurs/consos déjà actifs » + « expertise sampling et co-création » est unique en Europe. <strong>On gagne sur la stabilité</strong> : Influitive et Vesta sont chacun en post-acquisition difficile, Skeepers Brand Communities est dans une phase d'investissement clair. <strong>On défend sur la profondeur produit</strong> : Vesta a 20+ types d'activités, l'effort R&amp;D Brand Communities doit suivre — il faut un comparatif par cas d'usage. <strong>On attaque sur le DTC FR/Europe</strong> : SocialLadder reste US, c'est une zone à conquérir sans concurrent local sérieux. Action immédiate : dégager une séquence ABM ciblée comptes Influitive en France et lancer une page dédiée « alternative à Influitive ».
-      </div>
-    </div>
-
-    <div class="segment-label">
-      <span class="segment-badge">Segment Brand Communities</span>
-      <span style="font-family:var(--font-serif);font-size:20px;">Plateformes communautaires &amp; advocacy</span>
-      <span class="segment-description">Communautés de marque, sampling, advocacy, co-création — terrain Skeepers Brand Communities</span>
-    </div>
-
-    <div class="competitor-grid">
-
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Influitive</div>
-            <div class="competitor-sub">Advocacy &amp; community · Toronto · acquis Jigsaw</div>
-          </div>
-          <span class="momentum-pill down">↘ Post-acquisition</span>
-        </div>
-
-        <div class="news-item">
-          <span class="news-tag tag-partnership">M&amp;A</span>
-          <div class="news-title">Acquisition par Jigsaw / ESW Capital fin 2025</div>
-          <div class="news-summary">Jigsaw, filiale d'ESW Capital, a racheté Influitive fin 2025. L'acquisition a été immédiatement suivie de licenciements rapides. Pionnier historique de l'advocate marketing depuis 2010, désormais en phase d'absorption.</div>
-          <div class="news-meta">
-            <a href="https://www.forrester.com/blogs/what-to-do-next-about-your-customer-advocacy-platform/" target="_blank" rel="noopener">Forrester · 2026</a>
-            <span class="impact-bar">
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-            </span>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <span class="news-tag tag-review">Sentiment client</span>
-          <div class="news-title">Plaintes G2/Capterra : « customer service gone »</div>
-          <div class="news-summary">Reviews 2026 sur G2 et Capterra signalent la dégradation marquée du support client post-acquisition. Plusieurs clients historiques évoquent un changement de doctrine commerciale. Risque de churn élevé.</div>
-          <div class="news-meta">
-            <a href="https://www.g2.com/products/jigsaw-interactive-influitive/reviews" target="_blank" rel="noopener">G2.com · 2026</a>
-            <span class="impact-bar">
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-            </span>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <span class="news-tag tag-product">Produit</span>
-          <div class="news-title">Plateforme advocate hub historique</div>
-          <div class="news-summary">Influitive (ex AdvocateHub) reste sur ses fondamentaux : challenges, referrals, reviews, posts sociaux gamifiés. Forte sur le B2B/SaaS. Peu d'évolution produit visible depuis 6 mois — gel de roadmap suspecté post-acquisition.</div>
-          <div class="news-meta">
-            <a href="https://influitive.com/" target="_blank" rel="noopener">influitive.com · 2026</a>
-            <span class="impact-bar">
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-              <span class="impact-segment"></span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Vesta (TINT)</div>
-            <div class="competitor-sub">Online brand community · NYC · absorbé TINT</div>
-          </div>
-          <span class="momentum-pill flat">→ Marque diluée</span>
-        </div>
-
-        <div class="news-item">
-          <span class="news-tag tag-partnership">M&amp;A</span>
-          <div class="news-title">Acquis par TINT en mai 2023, marque en absorption</div>
-          <div class="news-summary">Vesta (anciennement Social Media Link) a été racheté par TINT en mai 2023. La marque Vesta perd peu à peu sa visibilité au profit du label TINT « Community Powered Marketing ». Effet : moins de notoriété autonome sur le marché.</div>
-          <div class="news-meta">
-            <a href="https://www.prnewswire.com/news-releases/tint-announces-acquisition-of-vesta-online-brand-community-platform-301823789.html" target="_blank" rel="noopener">PRNewswire · mai 2023</a>
-            <span class="impact-bar">
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-              <span class="impact-segment"></span>
-            </span>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <span class="news-tag tag-product">Produit</span>
-          <div class="news-title">20+ types d'activités communautaires</div>
-          <div class="news-summary">Plateforme couvrant co-création, sampling, UGC/reviews campaigns, surveys/polls, special offers, discussions. Communautés brandées sans code. Référence produit de profondeur — benchmark utile pour Skeepers Brand Communities.</div>
-          <div class="news-meta">
-            <a href="https://www.vesta-go.com/online-community-platform/" target="_blank" rel="noopener">vesta-go.com · 2026</a>
-            <span class="impact-bar">
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-            </span>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <span class="news-tag tag-news">Marché</span>
-          <div class="news-title">Positionnement « community-based marketing »</div>
-          <div class="news-summary">Vesta/TINT pousse le narratif « community-based marketing = future of business ». Approche zero-party data, ROI sampling, advocacy continu. Présence FR/Europe limitée — opportunité Skeepers de prendre le narratif local.</div>
-          <div class="news-meta">
-            <a href="https://www.linkedin.com/company/vesta-go" target="_blank" rel="noopener">Vesta · LinkedIn · 2026</a>
-            <span class="impact-bar">
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-              <span class="impact-segment"></span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">SocialLadder</div>
-            <div class="competitor-sub">Brand ambassadors DTC · US · 500+ marques</div>
-          </div>
-          <span class="momentum-pill up">↗ Croissance DTC</span>
-        </div>
-
-        <div class="news-item">
-          <span class="news-tag tag-news">Volume</span>
-          <div class="news-title">500+ marques DTC dont American Eagle, Kendra Scott</div>
-          <div class="news-summary">SocialLadder se positionne comme « community activation platform » pour les marques DTC. Références fortes : American Eagle, Kendra Scott, Bubble Beauty, Dormify, goPuff. 500+ marques actives. Forte concentration US.</div>
-          <div class="news-meta">
-            <a href="https://www.socialladderapp.com/" target="_blank" rel="noopener">socialladderapp.com · 2026</a>
-            <span class="impact-bar">
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-              <span class="impact-segment"></span>
-            </span>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <span class="news-tag tag-product">Positionnement</span>
-          <div class="news-title">« Ongoing relationships, not one-off posts »</div>
-          <div class="news-summary">SocialLadder met le pied dans la porte des programmes d'ambassadeurs continus (vs influence campagne unique). Cible : DTC, campus programs, marques lifestyle. Argument central = relation long-terme.</div>
-          <div class="news-meta">
-            <a href="https://www.socialladderapp.com/blog/best-brand-ambassador-platforms/" target="_blank" rel="noopener">socialladderapp.com/blog · 2026</a>
-            <span class="impact-bar">
-              <span class="impact-segment active"></span>
-              <span class="impact-segment active"></span>
-              <span class="impact-segment"></span>
-            </span>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <span class="news-tag tag-news">Marché Europe</span>
-          <div class="news-title">Présence FR/EU quasi inexistante</div>
-          <div class="news-summary">Aucun bureau européen détecté, langue de plateforme uniquement EN, pas de référence client FR notable. Zone de marché européen en libre disposition pour Skeepers Brand Communities, à condition d'agir vite.</div>
-          <div class="news-meta">
-            <a href="https://www.socialladderapp.com/" target="_blank" rel="noopener">socialladderapp.com · 2026</a>
-            <span class="impact-bar">
-              <span class="impact-segment active"></span>
-              <span class="impact-segment"></span>
-              <span class="impact-segment"></span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-    
-      <div class="competitor-card">
-        <div class="competitor-head">
-          <div>
-            <div class="competitor-name">Duel</div>
-            <div class="competitor-sub">Brand advocacy · Londres / New York · B Corp</div>
-          </div>
-          <span class="momentum-pill up">↗ Série A 16 M$</span>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-partnership">Financement</span>
-          <div class="news-title">Série A de 16 M$ (Molten, Bright Pixel)</div>
-          <div class="news-summary">Levée de fonds pour accélérer aux États-Unis et sur l'IA Enterprise. Références : Charlotte Tilbury, Lush, ELEMIS, Victoria's Secret, Abercrombie &amp; Fitch.</div>
-          <div class="news-meta">
-            <a href="https://www.businesswire.com/news/home/20250923705563/en/Brand-Advocacy-Platform-Duel-Raises-%2416M-in-Series-A" target="_blank" rel="noopener">Business Wire · sept. 2025</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-        <div class="news-item">
-          <span class="news-tag tag-product">Produit</span>
-          <div class="news-title">Duel 3.0 : modèle à la performance + argument « visibilité IA »</div>
-          <div class="news-summary">Duel 3.0 (janv. 2026) récompense l'impact plutôt que la tâche réalisée. Le discours affiché : « l'advocacy est le premier levier de visibilité dans les IA ». ISO 27001, SOC 2 Type II annoncé pour T4 2026.</div>
-          <div class="news-meta">
-            <a href="https://info.duel.tech/help/duel-3.0-is-here-january-2026" target="_blank" rel="noopener">duel.tech · 2026</a>
-            <span class="impact-bar"><span class="impact-segment active"></span><span class="impact-segment active"></span><span class="impact-segment"></span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="battlecards-wrap" style="margin-top:32px;">
-
-      <div class="battlecard">
-        <div class="battle-header">
-          <div>
-            <div class="battle-title">Face à <em>Influitive</em></div>
-            <div class="battle-subtitle">Pionnier B2B/SaaS · post-acquisition Jigsaw · support dégradé</div>
-          </div>
-          <span class="battle-badge">Haute</span>
-        </div>
-
-        <div class="battle-col objection">
-          <h4>Ce que dit le prospect</h4>
-          <ul>
-            <li>Influitive a 16 ans d'expérience advocate marketing, c'est la référence.</li>
-            <li>La gamification Influitive est imbattable, nos advocates l'adorent.</li>
-            <li>L'acquisition par Jigsaw, c'est juste de la stabilité financière.</li>
-            <li>On utilise déjà Influitive sur les programmes B2B, pourquoi changer ?</li>
-          </ul>
-        </div>
-
-        <div class="battle-col response">
-          <h4>Ce que vous répondez</h4>
-          <ul>
-            <li>Pionnier ≠ leader actuel. Les reviews G2/Capterra 2026 signalent une dégradation marquée du support client. La fenêtre de risque est ouverte.</li>
-            <li>La gamification seule ne fait pas une communauté qui produit du UGC monétisable. Skeepers Brand Communities combine gamification, sampling, co-création et collecte UGC publiable.</li>
-            <li>Jigsaw / ESW Capital = portfolio holding qui consolide pour rentabiliser, pas pour innover. Voir Forrester 2026 sur la stagnation des plateformes advocacy.</li>
-            <li>Skeepers Brand Communities est branché sur 500 000+ consommateurs/créateurs européens déjà actifs côté Influence — synergie cross-vertical impossible chez Influitive.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="battlecard">
-        <div class="battle-header">
-          <div>
-            <div class="battle-title">Face à <em>Vesta / TINT</em></div>
-            <div class="battle-subtitle">Suite community-powered · marque diluée post-2023 · US-centric</div>
-          </div>
-          <span class="battle-badge">Moyenne</span>
-        </div>
-
-        <div class="battle-col objection">
-          <h4>Ce que dit le prospect</h4>
-          <ul>
-            <li>Vesta a 20+ types d'activités, c'est plus complet.</li>
-            <li>TINT est un acteur référencé du UGC + community.</li>
-            <li>Le positionnement « zero-party data » est très convaincant pour le DPO.</li>
-            <li>Pas vraiment d'alternative européenne crédible, non ?</li>
-          </ul>
-        </div>
-
-        <div class="battle-col response">
-          <h4>Ce que vous répondez</h4>
-          <ul>
-            <li>Le nombre d'activités importe moins que le résultat. Skeepers couvre les 5 cas d'usage stratégiques (sampling, co-création, UGC, test produit, advocacy) avec une intégration native avec Skeepers Influence.</li>
-            <li>TINT a absorbé Vesta en 2023 et la marque historique perd en visibilité. Une plateforme en absorption n'a pas la même priorité produit qu'une plateforme en investissement actif.</li>
-            <li>Skeepers est aligné RGPD natif, hébergement européen, conformité française. Argument zero-party data + souveraineté data = avantage net en FR/EU.</li>
-            <li>Skeepers Brand Communities EST l'alternative européenne crédible, branchée sur 500 000+ membres, avec une équipe locale et un support FR. Le marché européen attend exactement ça.</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="signal-type-row" style="margin-top:48px; border-top:1px solid var(--grey-4); padding-top:32px;">
-      <div class="signal-type-label">
-        <div class="signal-type-title">Signaux <em>Brand Communities</em></div>
-        <div class="signal-type-desc">Mouvements spécifiques au segment advocacy / sampling / co-création.</div>
-      </div>
-      <div class="signal-type-items">
-        <div class="signal-item">
-          <div class="signal-source"><a href="https://www.duel.tech/blog/the-state-of-brand-advocacy-in-2026" target="_blank" rel="noopener">Duel · State of Brand Advocacy 2026</a></div>
-          <div class="signal-content">Rapport Duel 2026 : <strong>« Systems, not Campaigns »</strong>. L'advocacy passe de tactique à système d'alimentation continu. Le marché bascule vers les plateformes communautaires intégrées avec UGC + Reviews + Influence — exactement le positionnement Skeepers.</div>
-          <div class="signal-action">
-            <span class="signal-action-label">Action marketing</span>
-            Capitaliser ce rapport : produire un contenu Skeepers « Brand Communities = système d'alimentation, pas campagne », ciblé directeurs marketing FR/Europe Q2.
-          </div>
-        </div>
-
-        <div class="signal-item">
-          <div class="signal-source"><a href="https://www.capterra.com/p/136258/AdvocateHub/reviews/" target="_blank" rel="noopener">Influitive · Capterra Reviews</a></div>
-          <div class="signal-content"><strong>Reviews Capterra dégradées post-acquisition Jigsaw</strong>. Plusieurs clients SaaS B2B signalent perte de point de contact, gel de roadmap, montée en prix. Comptes en renouvellement = cibles immédiates.</div>
-          <div class="signal-action">
-            <span class="signal-action-label">Action sales</span>
-            Lister les comptes Influitive FR/EU détectables (cas clients publics, mentions LinkedIn). Lancer une séquence ABM « Alternative à Influitive — la suite européenne stable ».
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ============ BATTLECARDS ============ -->
-  <section id="battlecards">
-    <div class="section-header">
-      <div class="section-eyebrow">Outils sales de la semaine</div>
-      <h2 class="section-title">Deux <em>battlecards,</em> deux terrains.</h2>
-      <p class="section-description">Les objections que les prospects vont poser cette semaine, par concurrent prioritaire. Réponses prêtes pour le RDV.</p>
-    </div>
-
-    <div class="battlecards-wrap">
-      <div class="battlecard">
-        <div class="battle-header">
-          <div>
-            <div class="battle-title">Face à <em>Kolsquare</em></div>
-            <div class="battle-subtitle">Leader européen · data &amp; pilotage · grands comptes et agences</div>
-          </div>
-          <span class="battle-badge">Haute</span>
-        </div>
-        <div class="battle-col objection">
-          <h4>Ce que dit le prospect</h4>
-          <ul><li>Kolsquare, c'est le leader européen : plus de 2 000 marques, plus de 30 pays.</li><li>Leur nouvelle AI Smart Search trouve les bons profils en quelques secondes.</li><li>Ils sont B Corp et vont très loin sur la conformité à la Loi Influence.</li><li>Leur étude montre que tout le monde augmente ses budgets : on veut le leader.</li></ul>
-        </div>
-        <div class="battle-col response">
-          <h4>Ce que vous répondez</h4>
-          <ul><li>Kolsquare est un excellent outil de <strong>recherche et de pilotage</strong> pour une équipe qui fait le travail elle-même. Skeepers <strong>active</strong> à grande échelle : gifting, nano et micro-influence, avis produits, UGC réutilisable avec les droits.</li><li>Trouver le profil n'est pas le problème, c'est le faire publier. Demandez : « combien d'ETP mobilisez-vous pour contacter, relancer, valider et suivre ? ». Chez Skeepers, l'activation est incluse.</li><li>Conformité : Skeepers a cofondé le label <strong>« Influence Humaine Certifiée »</strong> (identité vérifiée, création non générative). C'est la garantie que vos contenus ne sont pas faits par des avatars IA.</li><li>Leur propre étude le montre : la <strong>hausse des coûts est le frein n°1</strong> (29,4%). Le budget part dans la licence + les tarifs des créateurs. La micro-influence en gifting fait baisser le coût par contenu.</li></ul>
-        </div>
-      </div>
-      <div class="battlecard">
-        <div class="battle-header">
-          <div>
-            <div class="battle-title">Face à <em>Upfluence</em></div>
-            <div class="battle-subtitle">E-commerce &amp; Shopify · influence + affiliation · « fully agentic »</div>
-          </div>
-          <span class="battle-badge">Haute</span>
-        </div>
-        <div class="battle-col objection">
-          <h4>Ce que dit le prospect</h4>
-          <ul><li>Upfluence a une IA qui fait tout : brief, recherche, négociation, paiement.</li><li>Ils lancent une campagne en 5 minutes au lieu de 6 semaines.</li><li>Intégration Shopify native et affiliation dans le même outil.</li><li>4,6/5 sur G2, plus de 3 500 marques.</li></ul>
-        </div>
-        <div class="battle-col response">
-          <h4>Ce que vous répondez</h4>
-          <ul><li>Un agent qui <strong>négocie à votre place avec des créateurs</strong>, c'est votre image de marque qui est en jeu à chaque message. Demandez qui valide ce que l'agent écrit et accepte.</li><li>« 5 minutes » est le chiffre de l'éditeur, sans mesure indépendante. Demandez un cas client français avec le temps réel du brief à la publication.</li><li>Shopify + affiliation : pertinent pour les DTC orientés performance. Skeepers y ajoute l'UGC réutilisable et des contenus humains certifiés, ce qu'un agent ne garantit pas.</li><li>Faites vérifier les conditions de sortie : sur Trustpilot, la plainte principale contre Upfluence porte sur le verrouillage contractuel et le renouvellement automatique.</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SIGNAUX FAIBLES ============ -->
-  <section id="signaux">
-    <div class="section-header">
-      <div class="section-eyebrow">Signaux faibles</div>
-      <h2 class="section-title">Ce que les autres <em>n'ont pas encore vu.</em></h2>
-      <p class="section-description">Classés par type : produit et IA, réglementation, marché, équipes. Chaque signal a une action concrète.</p>
-    </div>
-
-    <div class="signal-type-row">
-      <div class="signal-type-label">
-        <div class="signal-type-title">Produit &amp; <em>IA</em></div>
-        <div class="signal-type-desc">Lancements qui changent ce que le prospect attend d'une plateforme.</div>
-      </div>
-      <div class="signal-type-items">
-        <div class="signal-item">
-          <div class="signal-source"><a href="https://www.favikon.com/favlab/connect-favikon-mcp-claude" target="_blank" rel="noopener">Favikon · CreatorIQ · Upfluence</a></div>
-          <div class="signal-content"><strong>Branchement aux assistants IA (MCP)</strong> : Favikon dans Claude, CreatorIQ Q compatible MCP, Upfluence avec une API dédiée. Le marketeur cherche de plus en plus ses créateurs depuis son assistant IA, sans ouvrir la plateforme.</div>
-          <div class="signal-action">
-            <span class="signal-action-label">Action sales</span>
-            Remonter au produit : « Skeepers est-il accessible depuis Claude / ChatGPT ? » va devenir une question de RFP en 2027.
-          </div>
-        </div>
-        <div class="signal-item">
-          <div class="signal-source"><a href="https://affectgroup.com/blog/creatoriq-introduces-q-measureiq-and-enhanced-safeiq/" target="_blank" rel="noopener">CreatorIQ · roadmap Q</a></div>
-          <div class="signal-content"><strong>Annonce ≠ disponibilité.</strong> Chez CreatorIQ, seul l'agent d'analyse fonctionne aujourd'hui. Recrutement et mise en place de campagnes sont prévus début 2027.</div>
-          <div class="signal-action">
-            <span class="signal-action-label">Action sales</span>
-            En RDV face à une démo « agent IA », demander ce qui est disponible aujourd'hui et ce qui relève de la roadmap.
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="signal-type-row">
-      <div class="signal-type-label">
-        <div class="signal-type-title">Réglementation <em>FR</em></div>
-        <div class="signal-type-desc">Ce qui change dans les contrats et la conformité.</div>
-      </div>
-      <div class="signal-type-items">
-        <div class="signal-item">
-          <div class="signal-source"><a href="https://www.blogdumoderateur.com/lois-influenceurs-contractualisation-devrait-pousser-ecosysteme-gagner-maturite/" target="_blank" rel="noopener">Décret n° 2025-1137 · DGCCRF</a></div>
-          <div class="signal-content"><strong>Contrat écrit obligatoire au-delà de 1 000 € HT</strong> (rémunération + avantages en nature) depuis le 1er janvier 2026. Guide DGCCRF de bonne conduite publié en juin 2026. Nouvelles mentions obligatoires pour les formations financées par le CPF (décret du 30 mars 2026).</div>
-          <div class="signal-action">
-            <span class="signal-action-label">Action sales</span>
-            Argument de la charge administrative : proposer la gestion contractuelle et la conformité comme partie du service. Faire valider le discours par le juridique avant usage.
-          </div>
-        </div>
-        <div class="signal-item">
-          <div class="signal-source"><a href="https://www.kolsquare.com/en/blog" target="_blank" rel="noopener">Kolsquare · Italie</a></div>
-          <div class="signal-content"><strong>Projet de loi créateurs en Italie</strong> (analyse Kolsquare du 17 nov.). La régulation à la française se diffuse en Europe.</div>
-          <div class="signal-action">
-            <span class="signal-action-label">Action sales</span>
-            Comptes multi-pays : anticiper la question « gérez-vous la conformité hors France ? ».
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="signal-type-row">
-      <div class="signal-type-label">
-        <div class="signal-type-title">Marché &amp; <em>événements</em></div>
-        <div class="signal-type-desc">Tendances et moments forts à exploiter.</div>
-      </div>
-      <div class="signal-type-items">
-        <div class="signal-item">
-          <div class="signal-source"><a href="https://www.cbnews.fr/node/104201" target="_blank" rel="noopener">Paris Creator Week · 4-5 nov.</a></div>
-          <div class="signal-content"><strong>Économie des créateurs en France : 10,1 Md$ (+23,7%)</strong>. Le shopping (TikTok, YouTube) était partout dans les conférences. Prix « meilleure plateforme » décerné à Influence4You.</div>
-          <div class="signal-action">
-            <span class="signal-action-label">Action sales</span>
-            Préparer dès maintenant la candidature Skeepers au Grand Prix de l'INfluence 2027 (clôture habituelle : début octobre).
-          </div>
-        </div>
-        <div class="signal-item">
-          <div class="signal-source"><a href="https://skeepers.io/fr/blog/preparer-campagne-dinfluence-pour-le-black-friday/" target="_blank" rel="noopener">Black Friday · 27 nov.</a></div>
-          <div class="signal-content"><strong>J-7.</strong> Les campagnes Black Friday sont bouclées. La fenêtre de prospection s'ouvre maintenant sur les soldes de janvier et la Saint-Valentin.</div>
-          <div class="signal-action">
-            <span class="signal-action-label">Action sales</span>
-            Relancer les marques beauté et food avec le rétroplanning J-60 pour la Saint-Valentin : contrats signés d'ici mi-décembre.
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="signal-type-row">
-      <div class="signal-type-label">
-        <div class="signal-type-title">Équipes &amp; <em>finances</em></div>
-        <div class="signal-type-desc">Ce que révèlent effectifs et financements.</div>
-      </div>
-      <div class="signal-type-items">
-        <div class="signal-item">
-          <div class="signal-source"><a href="https://tracxn.com/d/companies/kolsquare/__AcRgqgFi0QTeXymVs_D3zUkJgKwAeZD7_Zb_XLENA-U" target="_blank" rel="noopener">Kolsquare · Upfluence · GRIN</a></div>
-          <div class="signal-content"><strong>Kolsquare : 168 salariés</strong> (fin oct.), adossé à team.blue. <strong>Upfluence</strong> : rentable, sans levée de fonds. <strong>GRIN</strong> : −3% sur un an et passage au self-serve.</div>
-          <div class="signal-action">
-            <span class="signal-action-label">Action sales</span>
-            GRIN et Upfluence sont sous pression sur les prix : s'attendre à des remises agressives sur les deals DTC. Défendre la valeur, pas le prix.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PRICING ============ -->
-  <section id="pricing">
-    <div class="section-header">
-      <div class="section-eyebrow">Pricing Tracker</div>
-      <h2 class="section-title">Ce que coûtent <em>les concurrents.</em></h2>
-      <p class="section-description">Prix publics ou relevés par des comparateurs tiers (sources datées). Tendance de fond : les acteurs PME / mid-market passent en self-serve à prix affiché, les acteurs Enterprise restent sur devis.</p>
-    </div>
-
-    <div class="pricing-card">
-      <table class="pricing-table">
-        <thead>
-          <tr>
-            <th>Concurrent</th>
-            <th>Plan</th>
-            <th>Ancien</th>
-            <th>Actuel</th>
-            <th>Statut</th>
-            <th>Relevé</th>
-            <th>Note</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Favikon</strong></td>
-            <td>Entrée (mensuel)</td>
-            <td>—</td>
-            <td><span class="price-value">79 $/mois</span></td>
-            <td><span class="delta neutral">Vérifié</span></td>
-            <td>oct. 2026</td>
-            <td>Pro à 199 $/mois · essai 7 j · pas d'offre gratuite</td>
-          </tr>
-          <tr>
-            <td><strong>Influence4You</strong></td>
-            <td>Discovery</td>
-            <td>—</td>
-            <td><span class="price-value">590 €/mois</span></td>
-            <td><span class="delta neutral">Vérifié</span></td>
-            <td>août 2026</td>
-            <td>490 € sur 24 mois · pack complet ≈ 1 990 €/mois · offre gratuite</td>
-          </tr>
-          <tr>
-            <td><strong>GRIN</strong></td>
-            <td>Accès plateforme</td>
-            <td>Démo + contrat</td>
-            <td><span class="price-value">Self-serve</span></td>
-            <td><span class="delta new">Nouveau modèle</span></td>
-            <td>jan. 2026</td>
-            <td>Sans démo ni engagement long · prix non vérifié</td>
-          </tr>
-          <tr>
-            <td><strong>Upfluence</strong></td>
-            <td>Tous modules</td>
-            <td>Sur devis</td>
-            <td><span class="price-value">Sur devis</span></td>
-            <td><span class="delta neutral">N/A</span></td>
-            <td>2026</td>
-            <td>Prix non publiés · plaintes sur le renouvellement automatique</td>
-          </tr>
-          <tr>
-            <td><strong>Kolsquare</strong></td>
-            <td>Licence annuelle</td>
-            <td>Sur devis</td>
-            <td><span class="price-value">Sur devis</span></td>
-            <td><span class="delta neutral">N/A</span></td>
-            <td>oct. 2026</td>
-            <td>Devis par organisation · pas d'offre self-serve</td>
-          </tr>
-          <tr>
-            <td><strong>CreatorIQ</strong></td>
-            <td>Enterprise</td>
-            <td>Sur devis</td>
-            <td><span class="price-value">Sur devis</span></td>
-            <td><span class="delta neutral">N/A</span></td>
-            <td>oct. 2026</td>
-            <td>MeasureIQ disponible · Q complet début 2027</td>
-          </tr>
-          <tr>
-            <td><strong>Traackr</strong></td>
-            <td>Enterprise</td>
-            <td>Sur devis</td>
-            <td><span class="price-value">Sur devis</span></td>
-            <td><span class="delta neutral">N/A</span></td>
-            <td>sept. 2026</td>
-            <td>Abigail intégré · API IA</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ============ OUTSIDE-IN · SKEEPERS INFLUENCE ============ -->
-  <section id="outside-in">
-    <div class="section-header">
-      <div class="section-eyebrow">Auto-veille · diagnostic externe</div>
-      <h2 class="section-title">Skeepers Influence, <em>vu de l'extérieur.</em></h2>
-      <p class="section-description">Analyse franche du positionnement de Skeepers Influence à partir des canaux publics : site, blog, G2, Capterra, Trustpilot, presse. Périmètre : Influence uniquement. C'est ce que voit un prospect ou un créateur.</p>
-    </div>
-
-    <div class="edito-card" style="margin-bottom:48px;">
-      <div class="edito-tag">Diagnostic externe sans filtre</div>
-      <h2>Les <em>marques</em> notent bien Skeepers Influence. Les <em>créateurs</em>, beaucoup moins. Et sur l'<em>IA</em>, Skeepers ne dit rien.</h2>
-      <p>
-        Côté marques, la note est solide : <strong>4,4/5 sur G2 (87 avis)</strong> et <strong>4,3/5 sur Capterra (35 avis)</strong>, au niveau des leaders. Les avis saluent les chargés de compte et l'accompagnement. Le contenu marketing est actif : guide nano-influence, rétroplanning Black Friday, UGC Awards le 2 juin à Paris. Et Skeepers a pris une vraie initiative avec le label <strong>« Influence Humaine Certifiée »</strong> (30 sept.).
-        Mais trois fissures sont visibles de l'extérieur. <strong>(1) La voix des créateurs</strong> : 2,0/5 sur Trustpilot (21 avis). Pour une offre qui repose sur une communauté de créateurs, c'est la vitrine que consulte un futur membre. <strong>(2) Le silence sur l'IA</strong> : quatre concurrents sur sept ont communiqué sur un agent entre septembre et octobre, Skeepers aucun. <strong>(3) Peu d'avis récents</strong> : le compteur Capterra est figé à 35, alors que les comparateurs « meilleures plateformes 2026 » se multiplient.
-        Verdict : <strong>le produit tient la route côté marques, mais le récit n'est pas à jour.</strong> Le label « humain certifié » est la bonne réponse à la vague IA, il faut le mettre en avant partout.
-      </p>
-      <div class="edito-sig">— La rédaction du Veilleur · sources publiques uniquement</div>
-    </div>
-
-    <div class="outside-grid">
-      <div class="outside-card strengths">
-        <h3>Ce que <em>Skeepers Influence réussit</em></h3>
-        <div class="outside-sub">5 forces documentées publiquement</div>
-        <ul class="outside-list strengths">
-          <li><strong>Satisfaction marques au niveau des leaders.</strong> G2 4,4/5 (87 avis), Capterra 4,3/5 (35 avis), comparable à Upfluence (4,6) et Favikon (4,5).</li>
-          <li><strong>Accompagnement salué.</strong> Les avis Software Advice et G2 citent des chargés de compte réactifs et un bon onboarding.</li>
-          <li><strong>Narratif d'authenticité unique.</strong> Cofondateur du label « Influence Humaine Certifiée » avec Grain de Malice, Publicis Lille et Human Bureau. Aucun concurrent n'a d'équivalent.</li>
-          <li><strong>Contenu SEO actif et local.</strong> Guides nano-influence, influenceurs par ville (Marseille, Lyon), rétroplanning Black Friday qui intègre le décret sur les contrats.</li>
-          <li><strong>Événementiel propriétaire.</strong> UGC Awards (2 juin 2026, Paris) et webinars avec Groupe SEB : un dispositif de leads que peu de concurrents FR ont.</li>
-        </ul>
-      </div>
-
-      <div class="outside-card weaknesses">
-        <h3>Ce qui <em>se voit de l'extérieur</em></h3>
-        <div class="outside-sub">5 faiblesses visibles en ligne</div>
-        <ul class="outside-list weaknesses">
-          <li><strong>Réputation créateurs faible.</strong> Trustpilot 2,0/5 (21 avis). Pour recruter et garder des créateurs, c'est la première page qu'ils consultent.</li>
-          <li><strong>Aucun agent IA public.</strong> Upfluence (Jaice), Traackr (Abigail), CreatorIQ (Q) et Kolsquare (AI Smart Search) ont tous communiqué en sept.-oct. 2026.</li>
-          <li><strong>Absent des assistants IA.</strong> Favikon et CreatorIQ se branchent à Claude / ChatGPT via MCP. Skeepers Influence n'a pas de connecteur public.</li>
-          <li><strong>Pas de prix affiché.</strong> Favikon, Influence4You et GRIN affichent ou ouvrent leurs prix. Skeepers reste sur devis, ce qui freine les PME.</li>
-          <li><strong>Absent du palmarès PCW 2026.</strong> Le prix « meilleure plateforme d'influence » est allé à Influence4You, sur un événement à plus de 8 000 participants.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="benchmark-card" style="margin-bottom:48px;">
-      <div class="benchmark-header">
-        <div class="benchmark-brand-wrap">
-          <span class="skeepers-mark skeepers-mark-lg"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="8" cy="12" r="4.5" fill="white"/><circle cx="16" cy="12" r="4.5" fill="white" fill-opacity="0.55"/><circle cx="8" cy="12" r="1.6" fill="var(--skeepers-blue)"/><circle cx="16" cy="12" r="1.6" fill="var(--skeepers-blue)"/></svg></span>
-          <div>
-            <div class="benchmark-title">Verdict <em>perception externe</em></div>
-            <div class="benchmark-subtitle">Écart entre le pitch et la perception · 4 chantiers Influence</div>
-          </div>
-        </div>
-        <div class="benchmark-score">
-          <div class="benchmark-score-value">⚠</div>
-          <div class="benchmark-score-label">Récit IA à construire</div>
-        </div>
-      </div>
-      <div class="benchmark-verdict">
-        <span class="benchmark-verdict-label">4 chantiers</span>
-        <strong>(1) Marketing : mettre le label « Influence Humaine Certifiée » en avant partout</strong> (page Influence, deck, battlecards, signature email). <strong>(2) Produit : une position publique sur l'IA</strong>, roadmap ou assumée (« l'IA assiste, l'humain crée »), avant que la question tombe en RFP. <strong>(3) Communauté : plan de réputation côté créateurs</strong> (répondre aux avis Trustpilot, délais de réponse aux candidatures). <strong>(4) Sales / CS : relancer la collecte d'avis G2 / Capterra</strong> auprès des clients satisfaits avant les comparatifs 2027.
-      </div>
-    </div>
-
-    <div class="section-header" style="margin-bottom:24px;">
-      <div class="section-eyebrow">Cartographie sources</div>
-      <h2 class="section-title" style="font-size:32px;">Quelles sources Skeepers <em>peut influencer</em>.</h2>
-      <p class="section-description">Trois niveaux : contrôle direct, influençable (avis, presse), externe.</p>
-    </div>
-
-    <div class="source-table-wrap">
-      <table class="source-table">
-        <thead>
-          <tr><th>Source</th><th>Type</th><th>Contrôle</th><th>Action recommandée</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><a href="https://skeepers.io/fr/influencer-marketing/" target="_blank" rel="noopener">skeepers.io/influencer-marketing</a></td>
-            <td>Page produit</td>
-            <td><span class="ctrl-pill controlled">Contrôle direct</span></td>
-            <td>
-              Le label « Influence Humaine Certifiée » n'y est pas mis en avant.
-              <span class="source-action"><strong>Marketing :</strong> ajouter un bloc « Contenus 100% humains, certifiés » au-dessus de la ligne de flottaison.</span>
-            </td>
-          </tr>
-          <tr>
-            <td><a href="https://skeepers.io/fr/blog/meilleures-plateformes-nano-influence/" target="_blank" rel="noopener">skeepers.io/blog</a></td>
-            <td>Content marketing</td>
-            <td><span class="ctrl-pill controlled">Contrôle direct</span></td>
-            <td>
-              Très actif en SEO local et saisonnier, mais rien sur l'IA.
-              <span class="source-action"><strong>Product Marketing :</strong> publier un article « IA et influence : notre position » sous 30 jours.</span>
-            </td>
-          </tr>
-          <tr>
-            <td><a href="https://www.g2.com/products/skeepers-influencer-marketing" target="_blank" rel="noopener">G2 · Skeepers Influencer Marketing</a></td>
-            <td>Avis marques</td>
-            <td><span class="ctrl-pill influenced">Influençable</span></td>
-            <td>
-              4,4/5 (87 avis). Bon niveau, mais peu de nouveaux avis.
-              <span class="source-action"><strong>CS :</strong> campagne de collecte d'avis auprès de 30 clients satisfaits d'ici fin janvier.</span>
-            </td>
-          </tr>
-          <tr>
-            <td><a href="https://www.capterra.com/p/180256/Hivency/reviews/" target="_blank" rel="noopener">Capterra (fiche « Hivency »)</a></td>
-            <td>Avis marques</td>
-            <td><span class="ctrl-pill influenced">Influençable</span></td>
-            <td>
-              4,3/5 (35 avis). La fiche porte encore l'URL Hivency.
-              <span class="source-action"><strong>Marketing :</strong> mettre à jour la fiche éditeur (nom, captures, description).</span>
-            </td>
-          </tr>
-          <tr>
-            <td><a href="https://www.rfp.wiki/vendors/skeepers" target="_blank" rel="noopener">Trustpilot (créateurs)</a></td>
-            <td>Avis créateurs</td>
-            <td><span class="ctrl-pill influenced">Influençable</span></td>
-            <td>
-              2,0/5 (21 avis), relevé par rfp.wiki.
-              <span class="source-action"><strong>Communauté :</strong> répondre à chaque avis + inviter les créateurs actifs à laisser un avis.</span>
-            </td>
-          </tr>
-          <tr>
-            <td><a href="https://www.influencia.net/le-grand-prix-de-linfluence-2026/" target="_blank" rel="noopener">Grand Prix de l'INfluence / PCW</a></td>
-            <td>Awards &amp; presse</td>
-            <td><span class="ctrl-pill external">Externe</span></td>
-            <td>
-              Influence4You primé en 2026.
-              <span class="source-action"><strong>Comms :</strong> préparer une candidature 2027 avec un cas client chiffré.</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ============ SOURCES ============ -->
-  <section id="sources">
-    <div class="section-header">
-      <div class="section-eyebrow">Transparence</div>
-      <h2 class="section-title">Les <em>sources</em> qui alimentent ce journal.</h2>
-      <p class="section-description">Sources gratuites, recentrées sur l'Influence Marketing et les communautés de marque.</p>
-    </div>
-
-    <div class="sources-wrap">
-      <div class="sources-head">
-        <h3>Les 24 sources du Veilleur Influence</h3>
-        <span class="sources-count">100% gratuit</span>
-      </div>
-      <div class="sources-grid">
-        <div class="sources-col">
-          <h6>1 · Indispensables</h6>
-          <ul><li><a href="https://www.google.com/alerts" target="_blank" rel="noopener"><strong>Google Alerts</strong><span class="source-meta">RSS</span></a></li><li><a href="https://feedly.com" target="_blank" rel="noopener"><strong>Feedly</strong><span class="source-meta">free</span></a></li><li><a href="https://www.linkedin.com" target="_blank" rel="noopener"><strong>LinkedIn pages</strong><span class="source-meta">notif</span></a></li><li><a href="https://www.kolsquare.com/en/blog" target="_blank" rel="noopener"><strong>Blogs concurrents</strong><span class="source-meta">RSS</span></a></li><li><a href="https://www.creatoriq.com/whats-new-in-creatoriq/product-release-roundups" target="_blank" rel="noopener"><strong>Pages produit / changelog</strong><span class="source-meta">watch</span></a></li></ul>
-        </div>
-        <div class="sources-col">
-          <h6>2 · Presse Influence</h6>
-          <ul><li><a href="https://www.netinfluencer.com" target="_blank" rel="noopener"><strong>Net Influencer</strong><span class="source-meta">RSS</span></a></li><li><a href="https://www.influencia.net" target="_blank" rel="noopener"><strong>INfluencia</strong><span class="source-meta">RSS</span></a></li><li><a href="https://www.cbnews.fr" target="_blank" rel="noopener"><strong>CB News, L'ADN</strong><span class="source-meta">RSS</span></a></li><li><a href="https://gensdinternet.fr" target="_blank" rel="noopener"><strong>Les Gens d'Internet</strong><span class="source-meta">RSS</span></a></li><li><a href="https://www.adexchanger.com" target="_blank" rel="noopener"><strong>AdExchanger, Glossy</strong><span class="source-meta">RSS</span></a></li><li><a href="https://www.businesswire.com" target="_blank" rel="noopener"><strong>Business Wire (communiqués)</strong><span class="source-meta">RSS</span></a></li></ul>
-        </div>
-        <div class="sources-col">
-          <h6>3 · Signaux faibles</h6>
-          <ul><li><a href="https://www.crunchbase.com" target="_blank" rel="noopener"><strong>Crunchbase · Tracxn</strong><span class="source-meta">free tier</span></a></li><li><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener"><strong>LinkedIn Jobs</strong><span class="source-meta">alertes</span></a></li><li><a href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener"><strong>Meta Ad Library</strong><span class="source-meta">free</span></a></li><li><a href="https://economie.gouv.fr/influenceurs-quels-sont-mes-devoirs" target="_blank" rel="noopener"><strong>DGCCRF · economie.gouv.fr</strong><span class="source-meta">public</span></a></li><li><a href="https://www.cbnews.fr/node/104201" target="_blank" rel="noopener"><strong>Paris Creator Week</strong><span class="source-meta">event</span></a></li></ul>
-        </div>
-        <div class="sources-col">
-          <h6>4 · Sales-focused</h6>
-          <ul><li><a href="https://www.g2.com/categories/influencer-marketing-platforms" target="_blank" rel="noopener"><strong>G2 Influencer Platforms</strong><span class="source-meta">notif</span></a></li><li><a href="https://www.capterra.fr" target="_blank" rel="noopener"><strong>Capterra</strong><span class="source-meta">free</span></a></li><li><a href="https://www.trustpilot.com" target="_blank" rel="noopener"><strong>Trustpilot</strong><span class="source-meta">free</span></a></li><li><a href="https://toolradar.com/tools/favikon" target="_blank" rel="noopener"><strong>Toolradar · iTechGuides (prix)</strong><span class="source-meta">watch</span></a></li><li><a href="https://visualping.io" target="_blank" rel="noopener"><strong>Visualping pages pricing</strong><span class="source-meta">free 5 URL</span></a></li><li><a href="https://www.duel.tech/blog" target="_blank" rel="noopener"><strong>Duel · Brand Advocacy</strong><span class="source-meta">RSS</span></a></li><li><a href="https://influencermarketinghub.com" target="_blank" rel="noopener"><strong>Influencer Marketing Hub</strong><span class="source-meta">RSS</span></a></li><li><a href="https://www.favikon.com/favlab/connect-favikon-mcp-claude" target="_blank" rel="noopener"><strong>Favikon Favlab</strong><span class="source-meta">watch</span></a></li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section>
-    <div class="cta-banner">
-      <h3>Le Veilleur Influence. <em>Sans effort.</em></h3>
-      <p>Veille concurrentielle Skeepers Influence &amp; Brand Communities · édition #150.</p>
-    </div>
-  </section>
-
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <div class="footer-brand">
-        <span class="skeepers-mark"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="8" cy="12" r="4.5" fill="white"/><circle cx="16" cy="12" r="4.5" fill="white" fill-opacity="0.55"/><circle cx="8" cy="12" r="1.6" fill="var(--skeepers-blue)"/><circle cx="16" cy="12" r="1.6" fill="var(--skeepers-blue)"/></svg></span>
-        Skeepers · Le Veilleur
-      </div>
-      <p>Le Veilleur est généré à partir de sources publiques. Les chiffres annoncés par les éditeurs sont signalés comme tels. Usage interne Skeepers.</p>
-    </div>
-  </div>
-</footer>
-
+const srcs=[
+ ['Skeepers, page d\'accueil (agent IA, 500 000+ créateurs)','https://skeepers.io/fr/'],
+ ['Awin acquiert la majorité d\'Upfluence (communiqué)','https://agilebrandguide.com/awin-acquires-majority-stake-in-upfluence-to-accelerate-global-creator-commerce-growth/'],
+ ['Influencer Marketing Hub : Awin × Upfluence','https://influencermarketinghub.com/awin-acquires-majority-stake-in-upfluence/'],
+ ['Siècle Digital : Awin prend le contrôle d\'Upfluence','https://siecledigital.fr/2026/12/02/awin-prend-le-controle-dupfluence-pour-rapprocher-marketing-dinfluence-et-affiliation/'],
+ ['Net Influencer : Awin ajoute Jaice','https://www.netinfluencer.com/awin-acquires-majority-stake-in-upfluence-adding-ai-agent-jaice-to-its-affiliate-network/'],
+ ['PPC Land : ce que l\'annonce ne dit pas','https://ppc.land/awin-acquires-majority-of-upfluence-and-its-data-on-14-million-creators/'],
+ ['Kolsquare : KAI (FR)','https://www.kolsquare.com/fr/blog/kai-assistant-ia-kolsquare-campagnes-influence'],
+ ['Kolsquare : KAI (EN)','https://www.kolsquare.com/en/blog/kai-kolsquare-ai-assistant-creator-campaigns'],
+ ['Kolsquare : comparatif des plateformes 2026/2027','https://www.kolsquare.com/fr/blog/les-meilleures-plateformes-de-marketing-dinfluence'],
+ ['Kolsquare : top marques beauté Q3 2026','https://www.kolsquare.com/fr/blog/top-marques-beaute-france-q3-2026'],
+ ['MarTech Cube : CreatorIQ Wrapped 2026','https://www.martechcube.com/creatoriq-wrapped-2026-creator-marketing-drives-145m/'],
+ ['Net Influencer : affiliation CreatorIQ +302 %','https://www.netinfluencer.com/creator-affiliate-sales-rise-302-on-creatoriq-as-direct-creator-payments-slip/'],
+ ['Digiday : bilan créateurs des fêtes 2026','https://digiday.com/media/what-2026s-holiday-campaigns-reveal-about-the-future-of-creator-marketing/'],
+ ['The Media Leader FR : étude Reech SocialVox retail','https://fr.themedialeader.com/?p=222175'],
+ ['Les Gens d\'Internet : Olyn devient WOO','https://gensdinternet.fr/2026/12/08/le-groupe-olyn-se-renomme-woo-et-ambitionne-de-doubler-son-chiffre-daffaires-dici-trois-ans/'],
+ ['The Media Leader FR : WOO vise le doublement','https://fr.themedialeader.com/olyn-devient-woo-et-vise-le-doublement-de-son-chiffre-daffaires/'],
+ ['Influence4You primée (contenu sponsorisé)','https://gensdinternet.fr/?p=47237'],
+ ['Traackr lance Abigail','https://www.netinfluencer.com/?p=53747'],
+ ['HypeAuditor, historique produit','https://hypeauditor.com/fr/about/company/']
+];
+const follow=[["Presse FR", [["CB News", "cbnews.fr", "rachats, rebrandings, budgets gagnés"], ["Les Gens d'Internet", "gensdinternet.fr", "études et annonces plateformes"], ["Siècle Digital", "siecledigital.fr", "M&A martech"], ["The Media Leader FR", "fr.themedialeader.com", "agences, chiffres d'affaires"], ["J'ai un pote dans la com", "jai-un-pote-dans-la.com", "études, nominations"]]], ["Presse EN", [["Net Influencer", "netinfluencer.com", "lancements produit IA"], ["Influencer Marketing Hub", "influencermarketinghub.com", "rachats, benchmarks"], ["Digiday / Modern Retail", "digiday.com", "données marché, tendances"], ["PPC Land", "ppc.land", "lecture critique des annonces"], ["Affiverse", "affiversemedia.com", "affiliation et créateurs"]]], ["Sources éditeurs", [["Blog et page IA Kolsquare", "kolsquare.com/fr/blog", "rythme le plus élevé du marché"], ["Communiqués CreatorIQ", "creatoriq.com/press", "Wrapped, State of Creator Marketing"], ["Digest mensuel HypeAuditor", "hypeauditor.com/digests", "nouveautés produit du mois"], ["Blog Traackr", "traackr.com", "données saisonnières (Black Friday…)"]]], ["Signaux faibles", [["Offres d'emploi Kolsquare", "kolsquareteamblue.teamtailor.com", "recrutements commerciaux France"], ["Fiches G2 concurrents", "g2.com", "badges trimestriels, avis récents"], ["Classements beauté Kolsquare", "kolsquare.com", "liste de marques à prospecter"]]]];
+document.getElementById('follow').innerHTML=follow.map(([g,l])=>`<div class="fg"><h3>${g}</h3><ul>${l.map(([n,u,w])=>`<li><a href="https://${u}">${n}</a> <span>· ${w}</span></li>`).join('')}</ul></div>`).join('');
+const cfg={"sources_mensuelles": [{"groupe": "Presse FR", "nom": "CB News", "url": "https://cbnews.fr"}, {"groupe": "Presse FR", "nom": "Les Gens d'Internet", "url": "https://gensdinternet.fr"}, {"groupe": "Presse FR", "nom": "Siècle Digital", "url": "https://siecledigital.fr"}, {"groupe": "Presse FR", "nom": "The Media Leader FR", "url": "https://fr.themedialeader.com"}, {"groupe": "Presse FR", "nom": "J'ai un pote dans la com", "url": "https://jai-un-pote-dans-la.com"}, {"groupe": "Presse EN", "nom": "Net Influencer", "url": "https://netinfluencer.com"}, {"groupe": "Presse EN", "nom": "Influencer Marketing Hub", "url": "https://influencermarketinghub.com"}, {"groupe": "Presse EN", "nom": "Digiday / Modern Retail", "url": "https://digiday.com"}, {"groupe": "Presse EN", "nom": "PPC Land", "url": "https://ppc.land"}, {"groupe": "Presse EN", "nom": "Affiverse", "url": "https://affiversemedia.com"}, {"groupe": "Sources éditeurs", "nom": "Blog et page IA Kolsquare", "url": "https://kolsquare.com/fr/blog"}, {"groupe": "Sources éditeurs", "nom": "Communiqués CreatorIQ", "url": "https://creatoriq.com/press"}, {"groupe": "Sources éditeurs", "nom": "Digest mensuel HypeAuditor", "url": "https://hypeauditor.com/digests"}, {"groupe": "Sources éditeurs", "nom": "Blog Traackr", "url": "https://traackr.com"}, {"groupe": "Signaux faibles", "nom": "Offres d'emploi Kolsquare", "url": "https://kolsquareteamblue.teamtailor.com"}, {"groupe": "Signaux faibles", "nom": "Fiches G2 concurrents", "url": "https://g2.com"}, {"groupe": "Signaux faibles", "nom": "Classements beauté Kolsquare", "url": "https://kolsquare.com"}]};
+document.getElementById('cpb').addEventListener('click',async()=>{const m=document.getElementById('cpm');try{await navigator.clipboard.writeText(JSON.stringify(cfg,null,2));m.textContent='Copié.'}catch(e){m.textContent='Copie refusée par le navigateur.'}});
+document.getElementById('srcs').innerHTML=srcs.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+}
+</script>
 </body>
 </html>
