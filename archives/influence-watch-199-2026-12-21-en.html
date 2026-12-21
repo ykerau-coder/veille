@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Influence Watch #199</title>
+<meta name="claude:search" content="Weekly competitive intelligence on influencer marketing platforms, written for a Skeepers sales rep. Styled like the Skeepers website: lavender background, serif headings, bright blue, rounded cards. Signals of the week with a prospecting angle, a radar of 14 competitors and a timeline of the AI agent race. Also called a competitor digest, battlecard or market watch newsletter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--p:#006FF5;--ph:#0058C4;--vio:#794EF5;--lav:light-dark(#ECE6FE,#1a1640);--ps:light-dark(#EEF4FF,#122446);--pd:light-dark(#0058C4,#8fbcff);--bg:light-dark(#FFFFFF,#0c0b1d);--soft:light-dark(#F7F5FF,#121029);--card:light-dark(#FFFFFF,#18163a);--line:light-dark(#E7E4F2,#2a2752);--ink:light-dark(#000000,#F2F0FA);--mut:light-dark(#55526a,#aaa6c4);--red:#E5484D;--acc:#FFB400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,"Tiempos Fine",Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--p)}
+h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:8px}
+.eb{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--p);margin-bottom:12px}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.lede{color:var(--mut);margin:0 0 26px;max-width:68ch}
+a{color:var(--pd)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--lav) 0%,var(--soft) 70%,var(--bg) 100%);padding:16px 0 56px;text-align:center}
+.nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:light-dark(rgba(255,255,255,.75),rgba(24,22,58,.8));border-radius:24px;padding:12px 20px;margin-bottom:44px;text-align:left}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.logo svg{flex:none}
+.pill{display:inline-block;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;border:1.5px solid var(--p);color:var(--p);text-decoration:none}
+.pill.f{background:var(--p);color:#fff;box-shadow:0 6px 18px rgba(0,111,245,.28)}
+.hero h1{font-size:clamp(34px,6vw,58px);max-width:18ch;margin:0 auto}
+.hero p{color:var(--mut);max-width:60ch;margin:18px auto 0}
+.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:24px 0 40px;font-size:14.5px;color:var(--mut)}
+.proof b{color:var(--ink)}
+.win{max-width:980px;margin:0 auto;background:var(--card);border-radius:24px;box-shadow:0 20px 60px rgba(83,60,170,.16);padding:10px 22px 22px;text-align:left}
+.dots{display:flex;gap:6px;padding:6px 0 12px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.win h3{font:600 15px Inter,sans-serif}
+.win small{color:var(--mut);font-size:13px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);font-size:12px;color:var(--mut);margin:14px 0 4px;padding-left:118px}
+.rr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;margin:9px 0}
+.rr span{font-size:13.5px;font-weight:600}
+.tr{position:relative;height:32px;border-top:1.5px solid var(--line)}
+.dot{position:absolute;top:-8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.dot i{width:14px;height:14px;border-radius:50%;background:var(--p);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--p)}
+.dot.hot i{background:var(--vio);box-shadow:0 0 0 1.5px var(--vio)}
+.dot em{font-style:normal;font-size:11.5px;color:var(--mut);margin-top:2px}
+.dot.r em{transform:translateX(-35%)}
+@media(max-width:480px){.months{padding-left:96px}.rr{grid-template-columns:88px minmax(0,1fr)}.nav .pill:not(.f){display:none}}
+</style>
+<header class="hero">
+ <div class="w">
+  <nav class="nav"><span class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#006FF5"/><path d="M8 9.5c0-1.4 1.1-2.5 2.5-2.5H18v4h-6.5v0H8zM8 14.5h6.5v0H18v2c0 1.4-1.1 2.5-2.5 2.5H8z" fill="#fff"/></svg>The Influence Watch</span><span style="font-size:14px;color:var(--mut)">Issue #199 · 21 Dec 2026</span><a class="pill f" href="#signaux">See the signals</a></nav>
+  <div class="eb">Competitive watch · 14 → 21 Dec</div>
+  <h1>A quiet week: the fight is <em>over proof</em></h1>
+  <p>Kolsquare publishes a fake-follower study with IAB Spain and shows off 8 G2 badges. Traackr and CreatorIQ promise their AI agents for 2027. Of the 14 competitors we track, 4 made news this week.</p>
+  <div class="proof"><span><b>0</b> red signals</span><span><b>3</b> to watch</span><span><b>3</b> opportunities</span><span><b>3 min</b> read</span></div>
+  <div class="win">
+   <div class="dots"><i></i><i></i><i></i></div>
+   <h3>The 2026 AI assistant race</h3>
+   <small>Competitor AI launches, July → December</small>
+   <div class="months"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+   <div id="race"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.td{background:var(--ps);border-radius:24px;padding:24px}
+.td b{display:block;font:600 20px/1.2 Fraunces,Georgia,serif;margin-bottom:8px}
+.td p{margin:0;color:var(--mut);font-size:15px}
+.td span{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:10px}
+@media(max-width:800px){.tg{grid-template-columns:1fr}}
+</style>
+<section>
+ <div class="w">
+  <div class="eb">This week</div>
+  <h2>Three actions <em>before Friday</em></h2>
+  <p class="lede">Drawn from this week's signals.</p>
+  <div class="tg" id="todo"></div>
+ </div>
+</section>
+
+<style>
+.sigs{background:var(--soft)}
+.sg{display:grid;gap:20px}
+.sc{background:var(--card);border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 32px;box-shadow:0 8px 30px rgba(83,60,170,.07)}
+.sh{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.sh h3{font-size:clamp(22px,3vw,27px);flex:1 1 100%;order:3;margin-top:4px}
+.tag{font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:30px;color:#fff}
+.t-r{background:var(--red)}.t-o{background:#C77700}.t-b{background:var(--p)}
+.date{font-size:13px;color:var(--mut)}
+.sc h4{font:600 13px Inter,sans-serif;color:var(--mut);margin:0 0 4px}
+.sc p{margin:0 0 14px}
+.ang{background:var(--ps);border-radius:18px;padding:18px 20px}
+.ang h4{color:var(--p)}
+.pitch{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:17px;line-height:1.4;color:var(--pd);margin-top:10px}
+.src{grid-column:1/-1;font-size:13px;color:var(--mut)}
+@media(max-width:760px){.sc{grid-template-columns:1fr;padding:22px}}
+</style>
+<section class="sigs" id="signaux">
+ <div class="w">
+  <div class="eb">Signals of the week</div>
+  <h2>What moved, <em>and how to use it</em></h2>
+  <p class="lede">Ranked by impact on your deals: what happened, what it changes, the prospecting angle.</p>
+  <div class="sg" id="sig"></div>
+ </div>
+</section>
+
+<style>
+.tw{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--mut);font-weight:600;background:var(--soft)}
+td b{font-weight:600}
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.lv i{width:10px;height:10px;border-radius:50%}
+.muted{color:var(--mut)}
+</style>
+<section>
+ <div class="w">
+  <div class="eb">Radar</div>
+  <h2>The <em>14 competitors</em> at a glance</h2>
+  <p class="lede">Latest signal spotted per player. "Quiet" = nothing public found in 7 days.</p>
+  <div class="tw"><table class="stack"><thead><tr><th>Competitor</th><th>Segment</th><th>Latest signal</th><th>Date</th><th>Level</th></tr></thead><tbody id="radar"></tbody></table></div>
+ </div>
+</section>
+
+<style>
+.bcs{background:var(--lav)}
+.bc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.bx{border-radius:24px;padding:26px;background:var(--card)}
+.bx h3{font-size:22px;margin-bottom:10px}
+.bx ul{margin:0;padding-left:18px}
+.bx li{margin:8px 0}
+@media(max-width:760px){.bc{grid-template-columns:1fr}}
+</style>
+<section class="bcs">
+ <div class="w">
+  <div class="eb">Battlecard</div>
+  <h2>Handling "<em>their AI does it all</em>"</h2>
+  <p class="lede">KAI, Abigail, Jaice, Q, MCP: a prospect will name one of these. Here's how to take back control.</p>
+  <div class="bc">
+   <div class="bx"><h3>Questions that reframe</h3><ul>
+    <li>"Is it in beta? What will it cost after?" KAI is free during the beta; later pricing has not been announced.</li>
+    <li>"Who approves the creators?" Kolsquare itself states its AI never chooses on its own.</li>
+    <li>"Is it in production or on the roadmap?" Traackr's Genie agents reach customers in 2027; CreatorIQ's Q system will be complete in early 2027.</li>
+    <li>"AI finds profiles, but who produces the content and the sales?" Bring it back to a community of creators who apply, and reusable content.</li>
+   </ul></div>
+   <div class="bx"><h3>Your edge, to confirm</h3><ul>
+    <li>The Skeepers website announces AI creator matching and 400,000 vetted creators (Influence Marketing page; issue #198 quoted 500,000+ and an end-to-end AI agent). The G2 listing shows 4.4/5 from 92 reviews, the same rating as Kolsquare. To confirm with the product team before pitching.</li>
+    <li>Prepare a written answer on the Upfluence acquisition for accounts that use it.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+
+<style>
+.fw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fg{background:var(--card);border-radius:24px;padding:24px;border:1px solid var(--line)}
+.fg h3{font-size:20px;margin-bottom:6px}
+.fg ul{margin:0;padding-left:18px}
+.fg li{margin:7px 0;font-size:15px}
+.fg li span{color:var(--mut)}
+.cp{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cp button{font:600 14px Inter,sans-serif;border-radius:30px;padding:11px 20px;border:1.5px solid var(--p);background:var(--p);color:#fff;cursor:pointer;min-height:44px;box-shadow:0 6px 18px rgba(0,111,245,.28)}
+.cp button:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.cp small{color:var(--mut)}
+@media(max-width:760px){.fw{grid-template-columns:1fr}}
+</style>
+<section class="sigs">
+ <div class="w">
+  <div class="eb">Sources to follow</div>
+  <h2>The <em>18 sources</em> to check every week</h2>
+  <p class="lede">The ones that produced this issue's signals. The button copies the list as JSON for your veille-config.json file.</p>
+  <div class="fw" id="follow"></div>
+  <div class="cp"><button id="cpb" type="button">Copy for veille-config.json</button><small id="cpm"></small></div>
+ </div>
+</section>
+<style>
+.bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bl div{background:var(--soft);border-radius:24px;padding:22px}
+.bl b{font:600 19px/1.25 Fraunces,Georgia,serif}
+.bl p{margin:8px 0 0;font-size:15px;color:var(--mut)}
+.srcs{margin-top:36px;font-size:13.5px;color:var(--mut)}
+.srcs ul{columns:2 320px;padding-left:18px}
+@media(max-width:860px){.bl{grid-template-columns:1fr}}
+</style>
+<section>
+ <div class="w">
+  <div class="eb">Limits</div>
+  <h2>Blind spots <em>in this issue</em></h2>
+  <p class="lede">What this watch could not see.</p>
+  <div class="bl" id="blind"></div>
+  <div class="srcs"><b>Sources</b><ul id="srcs"></ul></div>
+ </div>
+</section>
+
+<script>
+{
+const race=[
+ ['Kolsquare',[[51.8/100,'MCP 08/07'],[94.2/100,'KAI 10/12']]],
+ ['HypeAuditor',[[68/100,'MCP sept.']]],
+ ['Traackr',[[72.9/100,'Abigail 24/09']]],
+ ['CreatorIQ',[[78.5/100,'Q 13/10']]],
+ ['Upfluence',[[69/100,'Jaice sept.'],[91.5/100,'Awin 30/11']]]
+];
+// axis = July (0.5) → December (1)
+const pos=v=>((v-0.5)/0.5*100);
+document.getElementById('race').innerHTML=race.map(([n,ev])=>`<div class="rr"><span>${n}</span><div class="tr">${ev.map(([v,l,h])=>{const p=pos(v);return `<div class="dot${h?' hot':''}${p>85?' r':''}" style="left:${p}%"><i></i><em>${l}</em></div>`}).join('')}</div></div>`).join('');
+
+const todo=[["Micro-creators", "Send the nano vs macro figure to 5 beauty/DNVB prospects", "The IAB Spain × Kolsquare study gives 2.7 interactions per 100 followers for nano-creators versus 0.8 above 100,000. A simple argument for a community of small creators (Spanish data, present it as such)."], ["G2", "Ask 3 happy customers for a G2 review", "Kolsquare is promoting 8 G2 Winter 2027 badges (4.4/5, 106 reviews). The Skeepers Influencer Marketing listing also shows 4.4/5, from 92 reviews. With your CSM, pick 3 satisfied customers and ask them for a review before the next G2 season."], ["Tenders", "Add the question \"available today?\" to your Enterprise RFPs", "Traackr will open its Genie agents to customers in 2027, and CreatorIQ says its full Q system arrives in early 2027. Have the prospect list what each vendor has in production, not on the roadmap."]];
+document.getElementById('todo').innerHTML=todo.map(([t,h,p])=>`<div class="td"><span>${t}</span><b>${h}</b><p>${p}</p></div>`).join('');
+
+const sig=[{"lv": "o", "tag": "Orange · study", "d": "15 Dec 2026", "h": "Kolsquare and IAB Spain: 23% of Spanish creators' Instagram followers are not legitimate", "q": "Report \"La brecha de eficiencia\" published by IAB Spain with Kolsquare: 163,884 profiles analysed (Instagram and TikTok, audience at least 30% Spanish), content from Oct 2025 to Oct 2026. On Instagram, 23.3% of declared followers fail Kolsquare's credibility audit (26% for micro-creators, 20% for macro). Nano-creators generate 2.7 interactions per 100 followers, versus 0.8 above 100,000. IAB Spain expects more than €175M of influencer spend in Spain in 2026.", "w": "Kolsquare is establishing its credibility score as a market benchmark, backed by an industry association. PPC Land notes the calculation method is not published and the full report sits behind a form: the figures cannot be checked. Spanish data only.", "a": "Brands betting on a few big accounts: engagement per follower is more than three times higher with nano-creators. Also prepare your answer on how Skeepers handles fake followers (to confirm with the product team).", "p": "\"An IAB study of 160,000 creators shows nano-creators engage their audience 3 times more than accounts with over 100,000 followers.\"", "s": "Net Influencer, PPC Land (Kolsquare × IAB Spain data)"}, {"lv": "o", "tag": "Orange · visibility", "d": "15 Dec 2026", "h": "Kolsquare shows off 8 G2 Winter 2027 badges", "q": "Kolsquare details its G2 Winter 2027 badges: Leader (global and Mid-Market), Regional Leader for EMEA, Europe and Spain, and Momentum Leader for the first time. Rating 4.4/5 from 106 reviews. Strengths cited by users: intuitive interface, profile search, fast onboarding. Most frequent request: more creators in some niches and regions. New versus the Leader badge mentioned in issue #198: the breakdown of the 8 badges and Momentum Leader.", "w": "G2 badges end up in tenders and comparisons. The Skeepers Influencer Marketing G2 listing shows the same rating, 4.4/5, from 92 reviews (to confirm with the product team): the gap is in review volume and badges, not satisfaction.", "a": "If a prospect quotes the G2 ranking: point to the equal rating and dig into the weakness Kolsquare users report (creator coverage in some niches).", "p": "\"On G2, our two platforms have the same rating. The difference is how much published content you get per product shipped.\"", "s": "Kolsquare blog (vendor source), Skeepers Influencer Marketing G2 listing"}, {"lv": "o", "tag": "Orange · AI product", "d": "11 Dec 2026", "h": "Traackr opens the hood on its Abigail AI and promises customer agents in 2027", "q": "In an article published by Databricks, Traackr describes its platform rebuilt in seven months: a single data layer behind Abigail (launched in September), its API, an MCP server and \"Genie\" agents used internally. Stated figures: AI insights on more than 13M creators, nearly 10M model calls in 90 days, about 19,000 campaigns summarised by AI. The Genie agents are due to open to customers in 2027.", "w": "Traackr sells data depth and AI \"plugged into\" the customer's own tools (MCP). The Enterprise story is getting stronger, but the customer agents are not shipped yet. Picked up by StartupHub.ai, which only summarises the Databricks article: no independent source.", "a": "Enterprise beauty accounts talking to Traackr: separate what is shipped (Abigail, MCP) from what is promised for 2027.", "p": "", "s": "Databricks blog (customer story, published 11/12), StartupHub.ai (rewrite)"}, {"lv": "b", "tag": "Blue · competitor", "d": "16 Dec 2026", "h": "CreatorIQ names a CMO to launch its Q agentic system", "q": "Ashley Waxman, until now VP of brand and communications, becomes CreatorIQ's Chief Marketing Officer. Her stated priorities: sales pipeline, a creator community and taking Q, CreatorIQ's agentic system, to market, with full capabilities expected in early 2027. CreatorIQ claims more than 1,300 brand and agency customers. Third leadership appointment in a few weeks (CTO, Chief People Officer).", "w": "CreatorIQ is gearing up commercially for 2027, with agentic AI as the core message. Likely pressure on large international accounts.", "a": "Large multi-country accounts: remind them Q is not complete until early 2027.", "p": "", "s": "CreatorIQ press release, Net Influencer"}, {"lv": "b", "tag": "Blue · market", "d": "18 Dec 2026", "h": "Walmart tests a creator ad programme, with P&G as first client", "q": "According to Business Insider, reported by Net Influencer, Walmart is piloting \"Walmart Creator for Advertisers\": brands submit a brief, Walmart picks creators from its network, and the content runs as ads on Meta and TikTok from Walmart's account. Measurement links online and in-store sales. Procter & Gamble is the first partner.", "w": "In the US, retailers are building their own creator networks tied to their retail media arms. If the model reaches France, it could capture part of FMCG brands' influencer budgets.", "a": "FMCG brands: open the conversation on creator content they own and reuse across all channels, including at their retailers.", "p": "", "s": "Net Influencer (citing Business Insider); single source read"}, {"lv": "b", "tag": "Blue · context", "d": "18 Dec 2026", "h": "2026 review: measurement remains influencer marketing's weak spot", "q": "Net Influencer gathers 65 professionals on what the industry got wrong in 2026. An IAB survey it cites shows 67% of leaders polled name measurement and attribution as what isn't working. The publication counted 231 creator economy acquisitions over the year.", "w": "Sales measurement remains buyers' number one question, extending the CreatorIQ Wrapped signal from issue #198.", "a": "Open your meetings with measurement: \"how do you prove your campaigns' impact today?\"", "p": "\"Two thirds of decision-makers say measurement is what doesn't work in influencer marketing. How do you handle it today?\"", "s": "Net Influencer (citing IAB)"}];
+document.getElementById('sig').innerHTML=sig.map(x=>`<article class="sc"><div class="sh"><span class="tag t-${x.lv}">${x.tag}</span><span class="date">${x.d}</span><h3>${x.h}</h3></div>
+<div><h4>What happened</h4><p>${x.q}</p><h4>What it changes for Skeepers</h4><p>${x.w}</p></div>
+<div class="ang"><h4>Prospecting angle</h4><p>${x.a}</p>${x.p?`<div class="pitch">${x.p}</div>`:''}</div>
+<div class="src">Sources: ${x.s}</div></article>`).join('');
+
+const C={r:['var(--red)','Red'],o:['#D98200','Orange'],b:['var(--p)','Blue'],c:['#b8b4c9','Quiet']};
+const rad=[["Kolsquare", "1 · EU leader", "Fake-follower study with IAB Spain; 8 G2 Winter 2027 badges", "15/12", "o"], ["Traackr", "1 · EU leader", "Abigail AI architecture revealed; Genie customer agents in 2027", "11/12", "o"], ["CreatorIQ", "1 · EU leader", "New CMO; full Q system in early 2027", "16/12", "b"], ["Lefty", "1 · EU leader", "Strava case study: AI logo recognition (vendor source)", "10/12", "b"], ["Upfluence", "3 · Analytics", "Nothing new since the Awin acquisition (30/11, issue #198)", "", "c"], ["HypeAuditor", "3 · Analytics", "Nothing this week (November digest: 14-day free trial in France)", "", "c"], ["Modash", "3 · Analytics", "", "", "c"], ["Favikon", "3 · Analytics", "", "", "c"], ["Influence4You", "2 · FR", "", "", "c"], ["Reech / SocialVox", "2 · FR", "", "", "c"], ["WOO / YOO", "2 · FR", "Nothing since the rename (08/12, issue #198)", "", "c"], ["Sampleo", "2 · FR", "", "", "c"], ["Youdji", "2 · FR", "", "", "c"], ["Hemblem", "2 · FR", "", "", "c"]];
+document.getElementById('radar').innerHTML=rad.map(([n,s,t,d,l])=>`<tr><td><b>${n}</b></td><td class="muted">${s}</td><td>${t||'<span class="muted">Nothing public found</span>'}</td><td>${d||'—'}</td><td><span class="lv"><i style="background:${C[l][0]}"></i>${C[l][1]}</span></td></tr>`).join('');
+
+const blind=[["Pre-holiday week", "Few announcements: no news found for the 6 French players we track, nor in CB News or Siècle Digital over the period. Only the first page of Les Gens d'Internet's December archive could be read."], ["Unverifiable Kolsquare figures", "The credibility score method is not published and the full IAB Spain report sits behind a form. The data covers Spain."], ["Skeepers: 400,000 or 500,000 creators?", "The skeepers.io Influence Marketing page (EN version) says 400,000 vetted creators; issue #198 quoted 500,000+ from the FR homepage. Get the product team to settle it before quoting a figure."], ["Pages not read", "Kolsquare job ads, the skeepers.io/fr homepage and the 18/12 version of the French influencer law on Légifrance could not be opened. A change to the law cannot be ruled out: to check."]];
+document.getElementById('blind').innerHTML=blind.map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join('');
+
+const srcs=[["Skeepers: Influence Marketing page (400,000 creators, AI matching)", "https://skeepers.io/?p=133878"], ["G2: Skeepers Influencer Marketing listing", "https://www.g2.com/products/skeepers-influencer-marketing"], ["Net Influencer: 23% of followers not legitimate (IAB Spain × Kolsquare)", "https://www.netinfluencer.com/nearly-a-quarter-of-spanish-creators-instagram-followers-arent-legitimate-study-finds/"], ["PPC Land: critical read of the IAB Spain report", "https://ppc.land/iab-spain-23-of-spanish-creators-instagram-followers-arent-legitimate/"], ["Kolsquare: 8 G2 Winter 2027 badges (FR)", "https://www.kolsquare.com/fr/blog/kolsquare-leader-g2-winter-2027"], ["Databricks: how Traackr built its AI", "https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks"], ["StartupHub.ai: Traackr and Abigail (rewrite)", "https://www.startuphub.ai/ai-news/artificial-intelligence/2026/traackr-put-one-governed-brain-behind-abigail"], ["CreatorIQ: press releases", "https://www.creatoriq.com/press/releases"], ["Net Influencer: Ashley Waxman becomes CreatorIQ CMO", "https://www.netinfluencer.com/creatoriq-promotes-former-asana-exec-ashley-waxman-to-chief-marketing-officer/"], ["Net Influencer: Walmart Creator for Advertisers", "https://www.netinfluencer.com/walmart-tests-creator-ad-program-with-procter-gamble-as-launch-partner/"], ["Net Influencer: what the industry got wrong about 2026", "https://www.netinfluencer.com/what-the-creator-economy-got-wrong-about-2026-according-to-65-professionals/"], ["Lefty: Strava case study", "https://lefty.io/industry-reports/strava-case-study"], ["HypeAuditor: November 2026 digest", "https://hypeauditor.com/digests/november-2026/"]];
+const follow=[["Press (FR)", [["CB News", "cbnews.fr", "acquisitions, rebrands, accounts won"], ["Les Gens d'Internet", "gensdinternet.fr", "platform studies and news"], ["Siècle Digital", "siecledigital.fr", "martech M&A"], ["The Media Leader FR", "fr.themedialeader.com", "agencies, revenue figures"], ["J'ai un pote dans la com", "jai-un-pote-dans-la.com", "studies, appointments"]]], ["Press (EN)", [["Net Influencer", "netinfluencer.com", "AI product launches"], ["Influencer Marketing Hub", "influencermarketinghub.com", "acquisitions, benchmarks"], ["Digiday / Modern Retail", "digiday.com", "market data, trends"], ["PPC Land", "ppc.land", "critical read of announcements"], ["Affiverse", "affiversemedia.com", "affiliate and creators"]]], ["Vendor sources", [["Kolsquare blog and AI page", "kolsquare.com/fr/blog", "busiest publisher in the market"], ["CreatorIQ press releases", "creatoriq.com/press", "Wrapped, State of Creator Marketing"], ["HypeAuditor monthly digest", "hypeauditor.com/digests", "monthly product updates"], ["Traackr blog", "traackr.com", "seasonal data (Black Friday…)"]]], ["Weak signals", [["Kolsquare job ads", "kolsquareteamblue.teamtailor.com", "French sales hiring"], ["Competitor G2 profiles", "g2.com", "quarterly badges, recent reviews"], ["Kolsquare beauty rankings", "kolsquare.com", "list of brands to prospect"], ["Databricks blog", "databricks.com/blog", "competitors' tech backstage (Traackr)"]]]];
+document.getElementById('follow').innerHTML=follow.map(([g,l])=>`<div class="fg"><h3>${g}</h3><ul>${l.map(([n,u,w])=>`<li><a href="https://${u}">${n}</a> <span>· ${w}</span></li>`).join('')}</ul></div>`).join('');
+const cfg={"sources_mensuelles": [{"groupe": "Presse FR", "nom": "CB News", "url": "https://cbnews.fr"}, {"groupe": "Presse FR", "nom": "Les Gens d'Internet", "url": "https://gensdinternet.fr"}, {"groupe": "Presse FR", "nom": "Siècle Digital", "url": "https://siecledigital.fr"}, {"groupe": "Presse FR", "nom": "The Media Leader FR", "url": "https://fr.themedialeader.com"}, {"groupe": "Presse FR", "nom": "J'ai un pote dans la com", "url": "https://jai-un-pote-dans-la.com"}, {"groupe": "Presse EN", "nom": "Net Influencer", "url": "https://netinfluencer.com"}, {"groupe": "Presse EN", "nom": "Influencer Marketing Hub", "url": "https://influencermarketinghub.com"}, {"groupe": "Presse EN", "nom": "Digiday / Modern Retail", "url": "https://digiday.com"}, {"groupe": "Presse EN", "nom": "PPC Land", "url": "https://ppc.land"}, {"groupe": "Presse EN", "nom": "Affiverse", "url": "https://affiversemedia.com"}, {"groupe": "Sources éditeurs", "nom": "Blog et page IA Kolsquare", "url": "https://kolsquare.com/fr/blog"}, {"groupe": "Sources éditeurs", "nom": "Communiqués CreatorIQ", "url": "https://creatoriq.com/press"}, {"groupe": "Sources éditeurs", "nom": "Digest mensuel HypeAuditor", "url": "https://hypeauditor.com/digests"}, {"groupe": "Sources éditeurs", "nom": "Blog Traackr", "url": "https://traackr.com"}, {"groupe": "Signaux faibles", "nom": "Offres d'emploi Kolsquare", "url": "https://kolsquareteamblue.teamtailor.com"}, {"groupe": "Signaux faibles", "nom": "Fiches G2 concurrents", "url": "https://g2.com"}, {"groupe": "Signaux faibles", "nom": "Classements beauté Kolsquare", "url": "https://kolsquare.com"}, {"groupe": "Signaux faibles", "nom": "Blog Databricks", "url": "https://databricks.com/blog"}]};
+document.getElementById('cpb').addEventListener('click',async()=>{const m=document.getElementById('cpm');try{await navigator.clipboard.writeText(JSON.stringify(cfg,null,2));m.textContent='Copied.'}catch(e){m.textContent='The browser blocked copying.'}});
+document.getElementById('srcs').innerHTML=srcs.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
